@@ -13,7 +13,7 @@ import { Search } from 'lucide-react';
 import { LoadFailed } from '@/components/ui/LoadFailed';
 import { ALL_TAGS } from '@/lib/merchants';
 import { SPECTRUM_PALETTE } from '@/lib/chartTheme';
-import { formatCurrency, getInkColor } from '@/lib/utils';
+import { formatCurrency, formatShortDate, getInkColor } from '@/lib/utils';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 
 function merchantInitialColor(name: string): string {
@@ -111,7 +111,7 @@ export function MerchantsPage() {
                   {m.display_name.charAt(0).toUpperCase()}
                 </span>}
                 title={m.display_name}
-                subtitle={`${m.transaction_count} ${m.transaction_count === 1 ? 'visit' : 'visits'} · ${m.last_seen ?? 'not seen yet'}${m.category ? ` · ${m.category}` : ''}`}
+                subtitle={`${m.transaction_count} ${m.transaction_count === 1 ? 'visit' : 'visits'} · ${m.last_seen ? formatShortDate(m.last_seen) : 'not seen yet'}${m.category ? ` · ${m.category}` : ''}`}
                 amount={formatCurrency(m.total.minor_units / 100)}
               />
             ))}

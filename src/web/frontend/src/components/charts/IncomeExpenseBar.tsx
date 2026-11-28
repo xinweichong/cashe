@@ -8,7 +8,8 @@ import { ChartCard } from '@/components/ui/cards';
 import { LoadFailed } from '@/components/ui/LoadFailed';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { COLOR_CORAL, useChartMotion, useChartTheme } from '@/lib/chartTheme';
+import { COLOR_TANGERINE, useChartMotion, useChartTheme } from '@/lib/chartTheme';
+import { getInkColor } from '@/lib/utils';
 
 type Mode = '6mo' | '12mo' | 'yoy';
 const LABELS: Record<Mode, string> = { '6mo': '6M', '12mo': '12M', yoy: 'YoY' };
@@ -60,16 +61,20 @@ export function IncomeExpenseBar() {
               contentStyle={CHART_TOOLTIP_STYLE}
               formatter={(value) => value != null ? formatMoney({ minor_units: Math.round(Number(value) * 100), currency: 'SGD' }) : 'None recorded'}
             />
-            <Legend wrapperStyle={CHART_LEGEND_STYLE} />
+            <Legend
+              wrapperStyle={CHART_LEGEND_STYLE}
+              // Recharts colours the label with the fill; text takes the ink.
+              formatter={(value: string, entry: { color?: string }) => <span style={{ color: entry.color ? getInkColor(entry.color) : undefined }}>{value}</span>}
+            />
             {isYoY ? (
               <>
-                <Bar {...chartMotion} dataKey="This year" fill={COLOR_CORAL} radius={[4, 4, 0, 0]} />
+                <Bar {...chartMotion} dataKey="This year" fill={COLOR_TANGERINE} radius={[4, 4, 0, 0]} />
                 <Bar {...chartMotion} dataKey="Year before" fill={COLOR_MUTED_BAR} radius={[4, 4, 0, 0]} />
               </>
             ) : (
               <>
                 <Bar {...chartMotion} dataKey="Income" fill={COLOR_TEAL} radius={[4, 4, 0, 0]} />
-                <Bar {...chartMotion} dataKey="Spending" fill={COLOR_CORAL} radius={[4, 4, 0, 0]} />
+                <Bar {...chartMotion} dataKey="Spending" fill={COLOR_TANGERINE} radius={[4, 4, 0, 0]} />
               </>
             )}
           </BarChart>

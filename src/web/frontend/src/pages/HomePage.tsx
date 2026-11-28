@@ -218,7 +218,7 @@ function HomeCockpit({ data, needsALook, withReturn }: { data: HomeBriefing; nee
           value={netFlow ? formatMoneyAbs(netFlow) : '—'} color={!netFlow ? 'default' : negative ? 'coral' : 'teal'} />
         {/* No change means records need review first; a short month means it's too early. */}
         <StatCard className="md:col-span-2 lg:col-span-1" label={`vs ${monthName(facts.previous.start)}`}
-          value={!facts.change ? 'Unavailable' : comparable ? <span className="inline-flex items-center gap-1"><SignedChange change={facts.change} /></span> : 'Too early'}
+          value={!facts.change ? 'Unavailable' : comparable && facts.change.minor_units === 0 ? `Same as ${monthName(facts.previous.start)}` : comparable ? <span className="inline-flex items-center gap-1"><SignedChange change={facts.change} /></span> : 'Too early'}
           color={comparable && facts.change ? (facts.change.minor_units > 0 ? 'coral' : 'teal') : 'default'}
           subtext={!facts.change ? 'Some records need review first' : comparable ? 'Same days last month' : `Compares from day ${MIN_COMPARE_DAYS}`} />
       </div>
@@ -327,7 +327,9 @@ function HomeSummary({ data, isError, onRetry }: { data: HomeBriefing; isError: 
       : <><StatusDot tone="calm" />All caught up</>;
   const change = isError
     ? <span role="alert" className="text-warning">Couldn’t refresh · <RetryLink onRetry={onRetry} /></span>
-    : comparable && facts.change
+    : comparable && facts.change?.minor_units === 0
+      ? <>Same as {shortMonth(facts.previous.start)}</>
+      : comparable && facts.change
       ? <><span className={cn('inline-flex items-center gap-0.5 font-mono font-medium', MONEY_TONE_CLASS[changeTone(facts.change.minor_units)])}><SignedChange change={facts.change} /></span>vs {shortMonth(facts.previous.start)}</>
       : <>As of {formatShortDate(facts.as_of)}</>;
   return (

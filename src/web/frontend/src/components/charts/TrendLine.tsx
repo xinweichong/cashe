@@ -3,7 +3,7 @@ import {
   AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, Dot,
 } from 'recharts';
 import { formatCurrency, formatShortDate } from '@/lib/utils';
-import { formatDateTick, formatDateLabel, useChartTheme, useChartMotion, CHART_Y_DOMAIN } from '@/lib/chartTheme';
+import { formatDateTick, formatDateLabel, useChartTheme, useChartMotion, CHART_Y_DOMAIN, CHART_Y_TICKS } from '@/lib/chartTheme';
 import { DayStepper, NoTrendData } from './DayStepper';
 
 interface TrendPoint {
@@ -68,6 +68,7 @@ export function TrendLine({ data, selectedDate, onSelectDate, chartHeight = 160,
             <YAxis
               {...CHART_AXIS_PROPS}
               domain={CHART_Y_DOMAIN}
+              tickCount={CHART_Y_TICKS}
               tickFormatter={(v: number) => `$${v}`}
             />
             <Tooltip
@@ -110,7 +111,7 @@ export function TrendLine({ data, selectedDate, onSelectDate, chartHeight = 160,
           canNext={activeIndex !== -1 && activeIndex < data.length - 1}
           onStep={step}
         >
-          {formatShortDate(activePoint.date)} · <span className="font-semibold text-foreground">{formatCurrency(activePoint.amount)}</span>
+          {formatShortDate(activePoint.date)} · <span className="font-mono tabular-nums font-semibold text-foreground">{formatCurrency(activePoint.amount)}</span>
         </DayStepper>
       )}
     </div>

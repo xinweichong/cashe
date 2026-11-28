@@ -491,7 +491,7 @@ function TransactionSources({ txId }: { txId: number }) {
 
   return (
     <section aria-label="Where it came from" className="pt-3 border-t border-border space-y-2 text-sm">
-      <h3 className="font-medium">Where it came from</h3>
+      <h2 className="font-medium">Where it came from</h2>
       {isPending ? <p role="status" className="text-muted">Loading sources…</p> : isError ? (
         <div>
           <p role="status" className="text-muted">Couldn’t load where this came from.</p>

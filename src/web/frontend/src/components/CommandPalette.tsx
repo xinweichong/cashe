@@ -62,11 +62,11 @@ export function CommandPalette() {
         >
           <Command
             label="Command palette"
-            className="[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.18em] [&_[cmdk-group-heading]]:text-muted"
+            className="[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted"
           >
             <Command.Input
               placeholder="Jump to…"
-              className="w-full px-4 py-3 text-sm bg-transparent border-b border-border text-foreground placeholder:text-muted focus:outline-none"
+              className="w-full px-4 py-3 text-sm bg-transparent border-b border-border text-foreground placeholder:text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
             />
             <Command.List className="max-h-72 overflow-y-auto p-2">
               <Command.Empty className="py-6 text-center text-sm text-muted">

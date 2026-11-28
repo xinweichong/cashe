@@ -15,7 +15,7 @@ export function DayStepper({ testId, canPrev, canNext, onStep, children }: {
       <Button type="button" variant="ghost" size="icon" onClick={() => onStep(-1)} disabled={!canPrev} aria-label="Previous day">
         <ChevronLeft size={16} aria-hidden />
       </Button>
-      <p className="text-sm font-mono tabular-nums text-center">{children}</p>
+      <p className="text-sm text-center">{children}</p>
       <Button type="button" variant="ghost" size="icon" onClick={() => onStep(1)} disabled={!canNext} aria-label="Next day">
         <ChevronRight size={16} aria-hidden />
       </Button>

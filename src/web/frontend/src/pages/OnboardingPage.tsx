@@ -112,14 +112,13 @@ export function OnboardingPage() {
         {showProgress && (
           <div className="flex items-center gap-1.5">
             {steps.slice(1).map((_, i) => (
-              <div
-                key={i}
-                className={`h-1.5 rounded-full transition-all ${
-                  i + 1 <= stepIndex
-                    ? 'bg-teal w-4'
-                    : 'bg-fill-press w-1.5'
-                }`}
-              />
+              <div key={i} className="relative h-1.5 w-6 overflow-hidden rounded-full bg-fill-press">
+                <div
+                  className={`absolute inset-0 origin-left rounded-full bg-teal transition-transform ${
+                    i + 1 <= stepIndex ? 'scale-x-100' : 'scale-x-0'
+                  }`}
+                />
+              </div>
             ))}
           </div>
         )}

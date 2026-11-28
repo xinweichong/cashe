@@ -3,7 +3,7 @@ import {
   LineChart, Line, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer, ReferenceLine,
 } from 'recharts';
 import { formatCurrency, formatShortDate, getCategoryColor, getCategoryTextColor } from '@/lib/utils';
-import { formatDateTick, formatDateLabel, useChartTheme, useChartMotion, CHART_Y_DOMAIN } from '@/lib/chartTheme';
+import { formatDateTick, formatDateLabel, useChartTheme, useChartMotion, CHART_Y_DOMAIN, CHART_Y_TICKS } from '@/lib/chartTheme';
 import { DayStepper, NoTrendData } from './DayStepper';
 
 interface CategoryTrendLineProps {
@@ -55,6 +55,7 @@ export function CategoryTrendLine({ data, selectedDate, onSelectDate }: Category
           <YAxis
             {...CHART_AXIS_PROPS}
             domain={CHART_Y_DOMAIN}
+            tickCount={CHART_Y_TICKS}
             tickFormatter={(v: number) => `$${v}`}
           />
           <Tooltip
@@ -93,7 +94,7 @@ export function CategoryTrendLine({ data, selectedDate, onSelectDate }: Category
           onStep={step}
         >
           {activeIndex >= 0
-            ? <>{formatShortDate(String(data[activeIndex].date))} · <span className="font-semibold text-foreground">{formatCurrency(dayTotal(data[activeIndex]))}</span> charted</>
+            ? <>{formatShortDate(String(data[activeIndex].date))} · <span className="font-mono tabular-nums font-semibold text-foreground">{formatCurrency(dayTotal(data[activeIndex]))}</span> charted</>
             : <span className="text-muted">Select a day to break it down</span>}
         </DayStepper>
       )}

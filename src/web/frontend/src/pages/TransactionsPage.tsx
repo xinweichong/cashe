@@ -434,6 +434,23 @@ export function TransactionsPage() {
     needsReview, onNeedsReviewChange: setNeedsReview,
   };
 
+  const filtered = !!search || needsReview || type !== 'all' || otherFilterCount > 0;
+  const freshness = briefing.data?.freshness;
+  const empty = filtered ? <>
+    No purchases match these filters.
+    <div className="mt-1">
+      <Button type="button" variant="ghost" size="sm" className="min-h-11 text-teal" onClick={() => {
+        setSearch(''); setCategory('all'); setStartDate(''); setEndDate(''); setType('all'); setTripId(''); setNeedsReview(false);
+      }}>Clear filters</Button>
+    </div>
+  </> : <>
+    Nothing captured yet.
+    <div className="mt-1 flex justify-center gap-2">
+      {freshness && !freshness.gmail_connected && <Link to="/settings" className="inline-flex min-h-11 items-center px-3 text-sm text-teal">Connect Gmail</Link>}
+      <Button type="button" variant="ghost" size="sm" className="min-h-11 text-teal" onClick={() => setShowForm(true)}>Add a purchase</Button>
+    </div>
+  </>;
+
   const navBar = (
     <NavBar
       large
@@ -526,6 +543,7 @@ export function TransactionsPage() {
         onToggleSelect={toggleSelect}
         compactRows
         renderRow={renderRow}
+        empty={empty}
       />
     )}
   </>;

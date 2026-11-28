@@ -4,7 +4,7 @@ import { StatCard } from '@/components/ui/StatCard';
 import { StatusDot } from '@/components/ui/StatusDot';
 import { Skeleton } from '@/components/ui/skeleton';
 import { getCategoryColor } from '@/lib/utils';
-import { formatChange, formatRange } from './format';
+import { formatChange, formatRange, shortMonth } from './format';
 
 /**
  * The month at a glance: a double-width hero for spend so far, then the
@@ -58,8 +58,8 @@ export function PulseBand({ facts }: { facts: SpendingFacts | undefined }) {
       />
       <StatCard
         label="vs. last month"
-        value={change ? formatChange(change) : tooEarly ? 'Too early' : 'Unavailable'}
-        color={!change ? 'default' : change.minor_units > 0 ? 'coral' : 'mint'}
+        value={change?.minor_units === 0 ? `Same as ${shortMonth(previous.start)}` : change ? formatChange(change) : tooEarly ? 'Too early' : 'Unavailable'}
+        color={!change?.minor_units ? 'default' : change.minor_units > 0 ? 'coral' : 'mint'}
         subtext={change
           ? `${changePercent !== undefined ? `${changePercent > 0 ? '+' : ''}${changePercent.toFixed(1)}% vs ` : ''}${formatRange(previous.start, previous.end)}, ${formatMoney(previous.spending)}`
           : tooEarly ? 'Compare after the first week' : 'Resolve records needing review to compare'}

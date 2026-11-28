@@ -81,7 +81,7 @@ it('does not request or show a daily total while a search filter narrows the row
   getDailyTotalsV2.mockResolvedValue([]);
 
   renderPage();
-  await screen.findByText('Nothing captured this period.');
+  await screen.findByText('Nothing captured yet.');
 
   const search = screen.getByPlaceholderText(/search/i);
   fireEvent.change(search, { target: { value: 'coffee' } });
@@ -90,6 +90,12 @@ it('does not request or show a daily total while a search filter narrows the row
     expect.objectContaining({ merchant_search: 'coffee' }),
   ), { timeout: 1000 });
   expect(getDailyTotalsV2).not.toHaveBeenCalled();
+
+  // An empty filtered list offers to clear the filters.
+  await screen.findByText('No purchases match these filters.');
+  fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
+  await screen.findByText('Nothing captured yet.');
+  expect(search).toHaveValue('');
 });
 
 it('sends the type filter and reflects it in the URL', async () => {
@@ -99,7 +105,7 @@ it('sends the type filter and reflects it in the URL', async () => {
   getDailyTotalsV2.mockResolvedValue([]);
 
   renderPage();
-  await screen.findByText('Nothing captured this period.');
+  await screen.findByText('Nothing captured yet.');
 
   // Filters live in a task sheet (HIG alignment, 2026-10-01).
   fireEvent.click(screen.getByRole('button', { name: 'Filters' }));
@@ -118,7 +124,7 @@ it('sends needs_review=true when the Needs review toggle is active', async () =>
   getDailyTotalsV2.mockResolvedValue([]);
 
   renderPage();
-  await screen.findByText('Nothing captured this period.');
+  await screen.findByText('Nothing captured yet.');
 
   fireEvent.click(screen.getByRole('button', { name: 'Filters' }));
   fireEvent.click(await screen.findByRole('button', { name: 'Needs review' }));

@@ -26,7 +26,13 @@ colors:
   card-light: "#FFFFFF"
   foreground-light: "#201C2C"
   muted-light: "#625C70"
+  card-elev-light: "#FFFFFF"
   teal-light: "#007A63"
+  mint-light: "#006D51"
+  honey-light: "#865500"
+  tangerine-light: "#A34409"
+  coral-light: "#B82D43"
+  destructive-light: "#BE241B"
   on-teal-light: "#FFFFFF"
   chrome-light: "color-mix(in srgb, #FFFFFF 72%, transparent)"
 typography:
@@ -185,7 +191,7 @@ The theme follows the device. Dark sits on deep ink (`#0B0B14`), not pure black;
 **Body Font:** Inter (400–600)
 **Money Font:** JetBrains Mono (500)
 
-Plus Jakarta names things: the large title, group headings above lists, and hero numbers. Inter carries rows, body, controls and the inline nav or sheet title. JetBrains Mono appears only for money amounts, with tabular figures. Every size is in rem, so the in-app text size and browser zoom scale the whole page; at 200% list rows stack (title, then detail, then amount). Tab bar labels stay a fixed 11px, as on iOS.
+Plus Jakarta names things: the large title, group headings above lists, and hero numbers. Inter carries rows, body, controls and the inline nav or sheet title. JetBrains Mono appears only for money amounts, with tabular figures. Chart readouts (DayStepper) set the date in Inter and only the amount in JetBrains Mono. Every size is in rem, so the in-app text size and browser zoom scale the whole page; at 200% list rows stack (title, then detail, then amount). Tab bar labels stay a fixed 11px, as on iOS.
 
 ### Hierarchy
 - **Large title** (Plus Jakarta 800, 2rem): the tab root's title, collapsing into the frosted bar on scroll.

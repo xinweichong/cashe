@@ -1,4 +1,4 @@
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { briefingApi, formatMoney } from '@/api/briefing';
 import { ListGroup } from '@/components/ui/list';
@@ -15,7 +15,8 @@ export function EvidencePage() {
   params.set('limit', '50');
   const offset = Math.max(0, Number(search.get('offset')) || 0);
   params.set('offset', String(offset));
-  const query = useQuery({ queryKey: ['spending-evidence', params.toString()], queryFn: () => briefingApi.evidence(params), enabled: search.has('start') && search.has('end') });
+  const hasPeriod = search.has('start') && search.has('end');
+  const query = useQuery({ queryKey: ['spending-evidence', params.toString()], queryFn: () => briefingApi.evidence(params), enabled: hasPeriod });
   // Only same-origin paths; anything else falls back to the briefing.
   const returnTo = search.get('returnTo');
   const back = returnTo && returnTo.startsWith('/') && !returnTo.startsWith('//') && !returnTo.includes('\\') ? returnTo : '/home';
@@ -26,8 +27,8 @@ export function EvidencePage() {
   return <div className="mx-auto max-w-3xl">
     <NavBar title={title} back={{ label: backLabel, to: back }} />
     <div className="space-y-4 px-4 pb-8 pt-3">
-      <p className="px-1 text-sm text-muted">{search.get('start')}–{search.get('end')} · {search.get('measure') || 'spending'}</p>
-      {query.isError ? <div role="alert"><LoadFailed onRetry={() => void query.refetch()} /></div> : !query.data ? (query.isLoading ? <div role="status"><span className="sr-only">Loading supporting transactions…</span><Skeleton className="h-40 w-full rounded-group" /></div> : <p role="status">Choose a period from your briefing.</p>) : <ListGroup
+      {hasPeriod && <p className="px-1 text-sm text-muted">{search.get('start')}–{search.get('end')} · {search.get('measure') || 'spending'}</p>}
+      {query.isError ? <div role="alert"><LoadFailed onRetry={() => void query.refetch()} /></div> : !query.data ? (query.isLoading ? <div role="status"><span className="sr-only">Loading supporting transactions…</span><Skeleton className="h-40 w-full rounded-group" /></div> : <p role="status" className="px-1 text-sm text-muted">Open a total on Home or Explore to see the purchases behind it. <Link to="/" className="text-teal">Go to Home</Link></p>) : <ListGroup
         title={`${query.data.total} supporting records`}
         footer={query.data.total > 50 && <span className="flex items-center justify-between gap-2">
           <Button variant="ghost" className="text-teal" disabled={!offset} onClick={() => move(Math.max(0, offset - 50))}>Previous</Button>

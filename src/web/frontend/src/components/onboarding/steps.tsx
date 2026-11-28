@@ -292,7 +292,10 @@ export function AppleWalletStep({ onComplete, onSkip }: StepProps) {
       <div className="space-y-5">
         {/* Step 1 */}
         <div className="space-y-3">
-          <p className="text-xs font-semibold text-muted uppercase tracking-wider">Step 1 of 2 — Install the cashe Shortcut</p>
+          <div>
+            <p className="text-sm text-muted">Step 1 of 2</p>
+            <h3 className="font-display text-lg font-bold text-foreground">Install the cashe Shortcut</h3>
+          </div>
           <p className="text-sm text-foreground">
             Tap the button to install the cashe Shortcut on your iPhone. When prompted, paste your personal URL below:
           </p>
@@ -319,7 +322,10 @@ export function AppleWalletStep({ onComplete, onSkip }: StepProps) {
 
         {/* Step 2 */}
         <div className="space-y-2">
-          <p className="text-xs font-semibold text-muted uppercase tracking-wider">Step 2 of 2 — Create the automation</p>
+          <div>
+            <p className="text-sm text-muted">Step 2 of 2</p>
+            <h3 className="font-display text-lg font-bold text-foreground">Create the automation</h3>
+          </div>
           <p className="text-sm text-foreground">
             Once installed, open the Shortcuts app and create the trigger:
           </p>

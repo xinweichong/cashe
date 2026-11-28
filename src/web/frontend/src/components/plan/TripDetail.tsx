@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { formatCurrency } from '@/lib/utils';
 import { TransactionRow } from '@/components/transactions/TransactionRow';
 import { useTrips } from './planHooks';
+import { ListGroup } from '@/components/ui/list';
 import { ConfirmDestructive, DetailHeader, DetailLoading, StatTiles } from '@/components/ui/detail-panel';
 
 const TX_PAGE_SIZE = 20;
@@ -91,9 +92,9 @@ export function TripDetail({ tripId, onClose }: { tripId: number; onClose: () =>
               { label: 'Per day', value: formatCurrency(summary.daily_average.minor_units / 100) },]} />
         )}
 
-        <div className="flex items-center justify-between">
-          <p className="text-xs font-semibold font-mono uppercase tracking-[0.22em] text-muted">Transactions</p>
-          {totalTxPages > 1 && (
+        <ListGroup
+          title="Transactions"
+          action={totalTxPages > 1 && (
             <div className="flex items-center gap-1">
               <Button variant="ghost" size="icon" aria-label="Previous page" onClick={() => setTxPage((p) => Math.max(1, p - 1))} disabled={txPage === 1}>
                 <ChevronLeft className="h-4 w-4" />
@@ -104,23 +105,19 @@ export function TripDetail({ tripId, onClose }: { tripId: number; onClose: () =>
               </Button>
             </div>
           )}
-        </div>
-
-        {txs.length === 0 ? (
-          <p className="text-xs text-muted">Nothing captured this period.</p>
-        ) : (
-          <div className="border-t border-border">
-            {pageTxs.map((tx) => (
-              <TransactionRow
-                key={tx.id}
-                tx={tx}
-                readOnly
-                onRemove={() => { setDelistingId(tx.id); delistMutation.mutate(tx.id, { onSettled: () => setDelistingId(null) }); }}
-                removeDisabled={delistingId === tx.id}
-              />
-            ))}
-          </div>
-        )}
+        >
+          {txs.length === 0 ? (
+            <p className="p-4 text-xs text-muted">Nothing captured this period.</p>
+          ) : pageTxs.map((tx) => (
+            <TransactionRow
+              key={tx.id}
+              tx={tx}
+              readOnly
+              onRemove={() => { setDelistingId(tx.id); delistMutation.mutate(tx.id, { onSettled: () => setDelistingId(null) }); }}
+              removeDisabled={delistingId === tx.id}
+            />
+          ))}
+        </ListGroup>
 
         {confirmDelete ? (
           <ConfirmDestructive
