@@ -268,7 +268,6 @@ Radii are tied to roles and stay in px (they do not scale with text): fields 10p
 - hue-gradient in index.css: the owned spectrum fills (spectrum-fill, the btn-gradient for a form's single main command, the toggle-on switch fill), the faint chrome-wash and the skeleton shimmer
 - hue-gradient in PhoneScreen: a neutral scroll-edge fade that shows more content below
 - hue-gradient in AnimatedMoney: a mask that fades the rolling digits, not a fill
-- hue-gradient in GoalDetail: the hatched pattern that marks the estimated remaining segment
 - hue-gradient in landing/: the separate marketing surface; its spectrum contour hero was approved 2026-10-15
 - glow in ListDetail: a neutral offset shadow on the floating inspector column (Elevation & Depth)
 - glow in tabs.tsx: the raised thumb of the segmented control
