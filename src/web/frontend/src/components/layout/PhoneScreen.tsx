@@ -99,8 +99,8 @@ export function PhoneScreen<T extends string>({ navBar, summary, views, view, on
  * or count on the right, each a short label rather than a sentence. */
 export function PhoneSummaryLine({ start, end }: { start: ReactNode; end?: ReactNode }) {
   return (
-    <div className="mt-2 flex min-h-6 items-center justify-between gap-3 px-1 text-sm text-muted">
-      <div className="flex min-w-0 items-center gap-1.5">{start}</div>
+    <div className="mt-2 flex min-h-6 flex-wrap items-center justify-between gap-x-3 gap-y-1 px-1 text-sm text-muted">
+      <div className="flex min-w-0 flex-wrap items-center gap-x-1.5">{start}</div>
       {end && <div className="flex shrink-0 items-center gap-1">{end}</div>}
     </div>
   );

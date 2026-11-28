@@ -210,6 +210,8 @@ export interface SubscriptionSummary {
   total_monthly_sgd: number;
   active_count: number;
   possibly_cancelled_count: number;
+  /** Active subscriptions with no matched charge, counted at their expected amount. */
+  estimated_count: number;
 }
 
 export interface TripSummary {

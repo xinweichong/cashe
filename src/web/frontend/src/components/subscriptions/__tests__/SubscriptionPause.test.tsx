@@ -18,7 +18,7 @@ beforeEach(() => {
   vi.resetAllMocks();
   sub = { ...base };
   vi.mocked(api.getSubscriptions).mockImplementation(async () => ({ subscriptions: [sub], summary: {
-    total_monthly_sgd: 0, active_count: sub.status === 'active' ? 1 : 0, possibly_cancelled_count: 0,
+    total_monthly_sgd: 0, active_count: sub.status === 'active' ? 1 : 0, possibly_cancelled_count: 0, estimated_count: 0,
   } }));
   vi.mocked(api.getSubscriptionHistory).mockResolvedValue([]);
   vi.mocked(api.getSubscriptionUpcoming).mockResolvedValue([{ id: 2, subscription_id: 1,

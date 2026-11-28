@@ -345,6 +345,39 @@ class TestSubscriptionSummary:
         # biweekly × 2.17 = 108.50
         assert abs(summary["total_monthly_sgd"] - 108.50) < 0.01
 
+    def test_unmatched_subscription_total_falls_back_to_expected_amount(self, storage):
+        sub_id = storage.create_subscription(merchant="Cloud", frequency="monthly")
+        storage.create_upcoming_transaction(sub_id, "2026-06-09", 3.98)
+        summary = storage.get_subscription_summary()
+        assert abs(summary["total_monthly_sgd"] - 3.98) < 0.01
+        assert summary["estimated_count"] == 1
+
+    def test_matched_subscription_total_is_not_estimated(self, storage, in_memory_db):
+        sub_id = storage.create_subscription(merchant="Netflix", frequency="monthly")
+        in_memory_db.execute(
+            """INSERT INTO transactions
+               (source, source_id, amount, currency, exchange_rate, merchant,
+                category, transaction_date, type)
+               VALUES ('manual', 'manual_netflix02', 15.98, 'SGD', 1.0,
+                       'Netflix', 'Entertainment', '2026-05-01T10:00:00', 'expense')"""
+        )
+        in_memory_db.commit()
+        tx_id = in_memory_db.execute(
+            "SELECT id FROM transactions WHERE source_id = 'manual_netflix02'"
+        ).fetchone()["id"]
+        storage.match_upcoming_transaction(storage.create_upcoming_transaction(sub_id, "2026-05-01", 15.98), tx_id)
+        storage.create_upcoming_transaction(sub_id, "2026-06-01", 99.0)
+        summary = storage.get_subscription_summary()
+        assert abs(summary["total_monthly_sgd"] - 15.98) < 0.01
+        assert summary["estimated_count"] == 0
+
+    def test_unmatched_subscription_without_expected_amount_adds_nothing(self, storage):
+        sub_id = storage.create_subscription(merchant="Unknown", frequency="monthly")
+        storage.create_upcoming_transaction(sub_id, "2026-06-09", None)
+        summary = storage.get_subscription_summary()
+        assert summary["total_monthly_sgd"] == 0.0
+        assert summary["estimated_count"] == 0
+
     def test_cancelled_subscription_excluded_from_total(self, storage, in_memory_db):
         sub_id = storage.create_subscription(merchant="Hulu", frequency="monthly")
         storage.update_subscription(sub_id, status="cancelled")

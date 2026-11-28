@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, type ReactNode } from 'react';
 import {
   AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, Dot,
 } from 'recharts';
@@ -21,9 +21,11 @@ interface TrendLineProps {
   chartHeight?: number;
   /** Grow the plot to fill the parent's height (chartHeight becomes the floor). */
   fill?: boolean;
+  /** Shown instead of a flat line when every day is zero. */
+  empty?: ReactNode;
 }
 
-export function TrendLine({ data, selectedDate, onSelectDate, chartHeight = 160, fill = false }: TrendLineProps) {
+export function TrendLine({ data, selectedDate, onSelectDate, chartHeight = 160, fill = false, empty }: TrendLineProps) {
   const { CHART_AXIS_PROPS, CHART_TOOLTIP_STYLE, COLOR_TEAL } = useChartTheme();
   const gradientId = useId().replace(/:/g, '');
   // Recharts' Area animates its draw-in on its own JS timer, independent of
@@ -32,6 +34,9 @@ export function TrendLine({ data, selectedDate, onSelectDate, chartHeight = 160,
 
   if (!data || data.length === 0) {
     return <NoTrendData />;
+  }
+  if (empty && data.every((d) => d.amount === 0)) {
+    return <NoTrendData>{empty}</NoTrendData>;
   }
 
   const activeDate = selectedDate ?? data[data.length - 1].date;

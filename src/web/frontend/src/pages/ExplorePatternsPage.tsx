@@ -328,7 +328,8 @@ function WhatDoesANormalWeekLookLike() {
   const busiest = data?.pattern.reduce((top, p) => (p.average.minor_units > top.average.minor_units ? p : top), data.pattern[0]);
   return (
     <QuestionCard title="Your usual week" isError={isError} onRetry={() => void refetch()} isReady={!!data}>
-      {data && <>
+      {data && !data.pattern.some((p) => p.average.minor_units) && <p className="text-sm text-muted">Appears after a full week of purchases.</p>}
+      {data && data.pattern.some((p) => p.average.minor_units) && <>
         {/* Phones show figures, not sentences (phone quick view). */}
         <p className="text-sm text-muted max-md:hidden">Average spend per weekday over the last {data.weeks} complete weeks, {formatRange(data.start, data.end)}.</p>
         {busiest && busiest.average.minor_units > 0 && (

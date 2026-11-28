@@ -1125,7 +1125,8 @@ class TelegramBotService:
             return
 
         header = (
-            f"*Subscriptions* · ${summary['total_monthly_sgd']:.2f}/mo · "
+            f"*Subscriptions* · {'≈ ' if summary['estimated_count'] else ''}"
+            f"${summary['total_monthly_sgd']:.2f}/mo · "
             f"{summary['active_count']} active"
         )
         lines = [header]

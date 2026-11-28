@@ -5,10 +5,11 @@ import { PageCard } from '@/components/ui/cards';
 import { Button } from '@/components/ui/button';
 import { SelectableRow } from '@/components/ui/selectable-row';
 import { StatusDot } from '@/components/ui/StatusDot';
-import { formatCurrency, formatShortDate, minorToMajor } from '@/lib/utils';
+import { cn, formatCurrency, formatShortDate, minorToMajor } from '@/lib/utils';
 import { useState } from 'react';
 import { SubscriptionForm } from './SubscriptionForm';
 import { FREQUENCY_LABELS } from '@/lib/subscriptionFrequency';
+import { MONEY_TONE_CLASS } from '@/lib/moneyTone';
 
 interface SubscriptionsSectionProps {
   selectedSubId: number | null;
@@ -74,11 +75,18 @@ export function SubscriptionsSection({ selectedSubId, onSelectSub }: Subscriptio
         contentClassName="p-0"
         action={
           <div className="flex items-center gap-2">
-            {summary && (
+            {summary && (summary.estimated_count > 0 ? (
+              <span
+                className={cn('text-sm font-semibold tabular-nums', MONEY_TONE_CLASS.estimate)}
+                title="Estimated from the subscription amounts; no charges matched yet"
+              >
+                ≈ {formatCurrency(summary.total_monthly_sgd)}/mo
+              </span>
+            ) : (
               <span className="text-sm font-semibold text-teal tabular-nums">
                 {formatCurrency(summary.total_monthly_sgd)}/mo
               </span>
-            )}
+            ))}
             <Button
               variant="ghost"
               size="icon"

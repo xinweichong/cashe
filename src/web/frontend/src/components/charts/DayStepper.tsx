@@ -23,6 +23,6 @@ export function DayStepper({ testId, canPrev, canNext, onStep, children }: {
   );
 }
 
-export function NoTrendData() {
-  return <div className="w-full h-full min-h-[160px] flex items-center justify-center text-muted text-sm">No trend data</div>;
+export function NoTrendData({ children = 'No trend data' }: { children?: ReactNode }) {
+  return <div className="w-full h-full min-h-[160px] flex items-center justify-center text-center text-muted text-sm">{children}</div>;
 }

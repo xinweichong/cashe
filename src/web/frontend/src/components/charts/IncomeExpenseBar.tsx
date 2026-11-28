@@ -46,6 +46,8 @@ export function IncomeExpenseBar() {
     <div role="alert" className="p-4 pt-0"><LoadFailed onRetry={() => void refetch()} /></div>
   ) : !data ? (
     <div role="status" className="p-4 pt-0"><span className="sr-only">Loading…</span><Skeleton className="h-64 w-full" /></div>
+  ) : !data.some((flow) => flow.spending.minor_units || flow.income?.minor_units) ? (
+    <p className="p-4 text-sm text-muted">Appears after your first month of purchases.</p>
   ) : (
     <div className="px-4 pb-4">
       <div className="w-full h-64">
