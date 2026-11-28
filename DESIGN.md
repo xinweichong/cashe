@@ -222,6 +222,7 @@ Radii are tied to roles and stay in px (they do not scale with text): fields 10p
 - **SwipeRow / RowMenu**: swipe actions (touch only) and the long-press or right-click menu; every action is also reachable from the detail page.
 - **Segmented control**: Tabs and SegmentedChoice share one recessed track with a sliding raised thumb.
 - **Fields**: filled 44pt fields with a 10px radius; the border appears only for an error.
+- **Switch**: the on state is the spectrum, teal to tangerine (`.toggle-on`); the one control allowed to carry it.
 
 **Component feel: native and quiet.** Teal text actions instead of outlined buttons in bars, filled fields instead of bordered boxes, square rows inside rounded groups. The gradient primary button is reserved for the single main command of a form.
 
@@ -291,3 +292,4 @@ Radii are tied to roles and stay in px (they do not scale with text): fields 10p
 - 2026-11-28: the "·" separator is not a house convention. Its uses remain findings for refine-design.
 - 2026-11-28: Material-Has-A-Reason holds for modals. Dialog and Sheet scrim blur is a finding; RowMenu's context-menu blur is allowed.
 - 2026-11-28: the No-Eyebrow Rule supersedes the "Mono Eyebrow" in `docs/design-language.md` §3. Remaining mono uppercase labels (AppShell, SplashScreen, TripDetail, CommandPalette, onboarding steps) are findings.
+- 2026-11-28: the switch keeps its teal-to-tangerine on state, an exception to teal as the only interactive accent.
