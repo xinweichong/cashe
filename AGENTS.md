@@ -573,6 +573,15 @@ Test files: `test_storage.py`, `test_categorizer.py`, `test_parsers.py`, `test_t
 - **Adding a new full-page view:** Start with `NavBar` (large title for a tab root, `back` for a pushed page), put content in `px-4`, compose `ListGroup`/`ListRow`/`PageCard`, and use `ListDetail` when items open a detail. Add the route to `ownNavBar` in `AppShell.tsx` so the phone shell bar steps aside. See "Dashboard Layout Principles".
 - **Deploying to Oracle Cloud:** `git pull` on the OCI instance, then `docker-compose down && docker-compose build --no-cache && docker-compose up -d`. The `data/` volume persists across rebuilds. Cloudflare Tunnel reconnects automatically.
 
+<!-- ui-craft:start -->
+## UI work (ui-craft)
+- Follow DESIGN.md: its tokens, components and direction. Values not in it come from the surrounding code, never from a template.
+- Every UI change keeps the baseline laws: accessibility (WCAG 2.2 AA), visual hierarchy, proximity, similarity, Fitts (targets ≥ 24px, 44px on touch), Jakob (conventions), cognitive load, system status (loading, empty, error states).
+- New screen, flow or feature: plan it with `/ui-craft:ui-plan` before building.
+- Before calling UI work done: `/ui-craft:refine-design quick` on what changed.
+- A slop guard checks changed UI lines when you stop; fix what it reports or add a reasoned entry to DESIGN.md's `ui-craft allow`.
+<!-- ui-craft:end -->
+
 ## Agent skills
 
 ### Issue tracker

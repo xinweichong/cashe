@@ -56,3 +56,22 @@ docs/superpowers/
 
 # mattpocock
 docs/agents/
+# Vendored agent tooling (installed per machine)
+.agents/
+.claude/skills/
+.claude/agents/
+.codex/
+
+# Impeccable local state and generated output (design.json, surfaces/ and critique/ stay tracked)
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+.impeccable/live/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/questions/
+
+# ui-craft audit screenshots
+docs/ui-craft/shots/
+
+# Scratch scripts
+*.tmp.mjs

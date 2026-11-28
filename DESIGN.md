@@ -123,6 +123,22 @@ components:
 
 # Design System: cashe
 
+## Context brief
+Confirmed 2026-11-28 (ui-craft init), drawn from `PRODUCT.md`.
+- Product: a self-hosted money app that captures every bank-alert and Apple Wallet purchase automatically for the operator and a few trusted people.
+- Users and expertise: mixed; a small, personally known circle, not the public. Accessibility: WCAG 2.2 AA, 200% text, Reduce Motion.
+- Primary jobs: Home, see how the month is going; Activity, find or fix a purchase; Plan, see what's coming and track budgets and goals; Explore, read patterns and health; Review, resolve captures that need a look.
+- Frequency: daily glances, with a weekly or monthly deeper look.
+- Device and context: phone first (the iOS home-screen app, on the move); iPad and desktop for review.
+- Stakes: money and trust. A wrong or misleading figure costs belief in every number; data is private and self-hosted.
+- Constraints: React 19, Tailwind v4 `@theme`, Radix with shadcn patterns; the approval gate for new primitives in `AGENTS.md`; the spectrum and the ca$he wordmark.
+
+## Direction
+- Character: calm, native, exact.
+- World: a Wallet card sitting on an iOS grouped list.
+- Moments: the one spectrum card at the top of Home, Plan and Explore; category colours and chart marks.
+- Signature: the five-stop teal-to-coral spectrum, and the warm-gradient "$" in ca$he.
+
 ## Overview
 
 **Creative North Star: "The Spectrum Wallet"**
@@ -224,3 +240,54 @@ Radii are tied to roles and stay in px (they do not scale with text): fields 10p
 - **Don't** use a bordered card where a grouped list fits, or nest cards.
 - **Don't** make a swipe the only way to reach an action.
 - **Don't** use blur where nothing scrolls beneath it.
+
+## Laws in play
+- Baseline: accessibility-pour, visual-hierarchy, cognitive-load, fitts-law, jakobs-law, proximity, similarity, system-status
+- Also for this product:
+  - aesthetic-usability: a finance app runs on trust; polish makes people believe the figures.
+  - teslers-law: automatic capture moves the complexity of money tracking onto the system, so don't push it back onto the user.
+  - progressive-disclosure: phone quick views show the summary and push the detail.
+  - common-region: grouped lists and cockpit dashboards hold their groups by surface.
+  - figure-ground: frosted chrome, sheets and menus sit over content in both themes.
+  - doherty-threshold: edits, filters and search across a list of purchases must answer quickly.
+  - postels-law: amounts, currencies and dates are entered in many formats.
+  - goal-gradient: savings goals and onboarding show progress toward an end.
+
+## ui-craft allow
+- hue-gradient in SpectrumCard: the brand spectrum, once per tab root
+- hue-gradient in Brand.tsx: the ca$he wordmark's warm-gradient "$"
+- hue-gradient in index.css: the owned spectrum fills (spectrum-fill, the btn-gradient for a form's single main command, the toggle-on switch fill), the faint chrome-wash and the skeleton shimmer
+- hue-gradient in PhoneScreen: a neutral scroll-edge fade that shows more content below
+- hue-gradient in AnimatedMoney: a mask that fades the rolling digits, not a fill
+- hue-gradient in GoalDetail: the hatched pattern that marks the estimated remaining segment
+- hue-gradient in landing/: the separate marketing surface; its spectrum contour hero was approved 2026-10-15
+- glow in ListDetail: a neutral offset shadow on the floating inspector column (Elevation & Depth)
+- glow in tabs.tsx: the raised thumb of the segmented control
+- glass in index.css: frosted chrome only where content scrolls beneath (Material-Has-A-Reason)
+- glass in row-menu: the iOS context-menu lift blurs what is behind the lifted row
+- glass in task-sheet: `backdrop-blur-none` removes the blur; this is not a use
+- glass in landing/phone: the drawn phone copies the app's frosted chrome
+- loop-animation in index.css: the skeleton shimmer is the loading state
+- outline-none in components/ui/: shared primitives replace the outline with the teal focus ring or the Radix highlight fill
+- outline-none in index.css: input-field and select-field replace it with the focus ring
+- outline-none in components/layout/: tab bar and sidebar items replace it with the focus ring
+- outline-none in HealthScoreCard: replaced with the focus ring
+- outline-none in PlanPage: the agenda region replaces it with the focus ring
+- outline-none in TransactionsPage: a tabIndex -1 target for programmatic focus, not a Tab stop
+- uppercase-tracked in Sidebar: the small "You" section label in the Mac-style sidebar, not a mono eyebrow
+- uppercase-tracked in landing/phone: the app name in a drawn iOS notification header
+- heavy-weight in SpectrumCard: hero numbers in Plus Jakarta 800 (Typography hierarchy)
+- heavy-weight in nav-bar: the large title in Plus Jakarta 800
+- heavy-weight in SetPasswordPage: the large title in Plus Jakarta 800
+- heavy-weight in landing/: marketing headlines and the wordmark in Plus Jakarta 800
+- emoji in CategoryPickers: category icons are user data (the `icon` column) shown in avatars
+- emoji in SettingsPage: the default icon for a new category, which is user data
+- emoji in DevPreviewPage: sample category icons in the development preview
+- exclamation in sourceLabels: "DBS PayLah!" is a product's proper name
+- exclamation in landing/content: "DBS PayLah!" is a product's proper name
+
+## Decisions
+- 2026-11-28: ui-craft init. Brief confirmed, and the direction is unchanged (calm, native, exact). The brand settles type, accent, neutrals and density.
+- 2026-11-28: the "·" separator is not a house convention. Its uses remain findings for refine-design.
+- 2026-11-28: Material-Has-A-Reason holds for modals. Dialog and Sheet scrim blur is a finding; RowMenu's context-menu blur is allowed.
+- 2026-11-28: the No-Eyebrow Rule supersedes the "Mono Eyebrow" in `docs/design-language.md` §3. Remaining mono uppercase labels (AppShell, SplashScreen, TripDetail, CommandPalette, onboarding steps) are findings.
