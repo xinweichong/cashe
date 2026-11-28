@@ -81,6 +81,7 @@ export function SubscriptionsSection({ selectedSubId, onSelectSub }: Subscriptio
                 title="Estimated from the subscription amounts; no charges matched yet"
               >
                 ≈ {formatCurrency(summary.total_monthly_sgd)}/mo
+                <span className="sr-only">, estimated from the subscription amounts; no charges matched yet</span>
               </span>
             ) : (
               <span className="text-sm font-semibold text-teal tabular-nums">
