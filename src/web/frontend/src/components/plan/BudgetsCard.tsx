@@ -6,7 +6,7 @@ import { PageCard } from '@/components/ui/cards';
 import { Button } from '@/components/ui/button';
 import { SelectableRow } from '@/components/ui/selectable-row';
 import { ProgressBar } from '@/components/ui/ProgressBar';
-import { getBudgetTone, formatCurrency } from '@/lib/utils';
+import { getBudgetTone, getInkColor, formatCurrency } from '@/lib/utils';
 import { useSettings } from '@/hooks/useSettings';
 import { useCategories } from '@/hooks/useCategories';
 
@@ -23,7 +23,7 @@ function BudgetSummaryRow({ b, onSelect }: { b: BudgetProgressV2; onSelect: () =
       </div>
       <ProgressBar percent={b.percent} label={`${b.label} budget used`} tone={toneName === 'warn' ? 'warm' : toneName} />
       <div className="flex justify-between text-xs text-muted tabular-nums">
-        <span><span style={{ color }} className="font-medium">{formatCurrency(spent)}</span> of {formatCurrency(budgetAmount)}</span>
+        <span><span style={{ color: getInkColor(color) }} className="font-medium">{formatCurrency(spent)}</span> of {formatCurrency(budgetAmount)}</span>
         <span>{b.status === 'over_budget' ? `${formatCurrency(spent - budgetAmount)} over` : `${formatCurrency(remaining)} left`}</span>
       </div>
     </SelectableRow>

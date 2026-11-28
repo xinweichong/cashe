@@ -260,9 +260,10 @@ body {
 }
 
 
-:root { color-scheme: dark; }
+:root { color-scheme: dark; --ink-mix: 60%; }
 :root[data-theme="light"] {
   color-scheme: light;
+  --ink-mix: 45%;
   --color-background: #F6F5F8;
   --color-card: #FFFFFF;
   --color-card-elev: #FFFFFF;

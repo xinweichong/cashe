@@ -13,7 +13,7 @@ import { Search } from 'lucide-react';
 import { LoadFailed } from '@/components/ui/LoadFailed';
 import { ALL_TAGS } from '@/lib/merchants';
 import { SPECTRUM_PALETTE } from '@/lib/chartTheme';
-import { formatCurrency } from '@/lib/utils';
+import { formatCurrency, getInkColor } from '@/lib/utils';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 
 function merchantInitialColor(name: string): string {
@@ -107,7 +107,7 @@ export function MerchantsPage() {
                 onClick={() => handleRowClick(m)}
                 selected={selectedMerchant === m.merchant}
                 leading={<span aria-hidden className="flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold"
-                  style={{ background: `${merchantInitialColor(m.merchant)}22`, color: merchantInitialColor(m.merchant) }}>
+                  style={{ background: `${merchantInitialColor(m.merchant)}22`, color: getInkColor(merchantInitialColor(m.merchant)) }}>
                   {m.display_name.charAt(0).toUpperCase()}
                 </span>}
                 title={m.display_name}

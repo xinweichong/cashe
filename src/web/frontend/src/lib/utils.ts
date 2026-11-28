@@ -1,6 +1,6 @@
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
-import { SPECTRUM_PALETTE, COLOR_MINT, COLOR_TEAL, COLOR_HONEY, COLOR_TANGERINE, COLOR_CORAL } from './chartTheme'
+import { SPECTRUM_PALETTE, COLOR_MINT, COLOR_HONEY, COLOR_TANGERINE, COLOR_CORAL } from './chartTheme'
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
@@ -147,10 +147,16 @@ export function getCategoryColor(category: string): string {
   return DEFAULT_CATEGORY_COLORS[category] ?? '#7A7488';
 }
 
-/** A category's colour for text: mixed 60/40 with the foreground so a
- * category name stays readable (about 4.5:1) in both themes. */
+/** A spectrum or category colour's ink for text: mixed with the foreground
+ * by `--ink-mix` (60% dark, 45% light) so it holds 4.5:1 in both themes.
+ * Raw colours are for marks only. */
+export function getInkColor(color: string): string {
+  return `color-mix(in srgb, ${color} var(--ink-mix), var(--color-foreground))`;
+}
+
+/** A category's colour for text (its ink). */
 export function getCategoryTextColor(category: string): string {
-  return `color-mix(in srgb, ${getCategoryColor(category)} 60%, var(--color-foreground))`;
+  return getInkColor(getCategoryColor(category));
 }
 
 /** Re-exported palette for the category color picker in Settings. */
@@ -171,10 +177,10 @@ export function getBudgetTone(percent: number): { color: string; toneName: 'calm
 
 /** Map goal completion % to a spectrum colour (higher = better for goals). */
 export function getGoalTone(percent: number): { color: string } {
-  if (percent < 25) return { color: COLOR_TANGERINE };
-  if (percent < 50) return { color: COLOR_HONEY };
-  if (percent < 75) return { color: COLOR_MINT };
-  return             { color: COLOR_TEAL };
+  if (percent < 25) return { color: 'var(--color-tangerine)' };
+  if (percent < 50) return { color: 'var(--color-honey)' };
+  if (percent < 75) return { color: 'var(--color-mint)' };
+  return             { color: 'var(--color-teal)' };
 }
 
 /** Every ISO date (YYYY-MM-DD) from start to end inclusive, in order. */

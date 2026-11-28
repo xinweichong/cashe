@@ -177,6 +177,8 @@ The theme follows the device. Dark sits on deep ink (`#0B0B14`), not pure black;
 
 **The Spectrum-Not-Stoplight Rule.** Status is a position on the teal-to-coral spectrum, never a red/yellow/green binary.
 
+**The Ink Rule.** A spectrum or category colour used as text takes its ink: a mix with foreground at 60% in dark and 45% in light (`getInkColor`, `getCategoryTextColor`, `--ink-mix`). Raw colours are for marks only.
+
 ## Typography
 
 **Display Font:** Plus Jakarta Sans (700, 800)

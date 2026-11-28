@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import {
   LineChart, Line, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer, ReferenceLine,
 } from 'recharts';
-import { formatCurrency, formatShortDate, getCategoryColor } from '@/lib/utils';
+import { formatCurrency, formatShortDate, getCategoryColor, getCategoryTextColor } from '@/lib/utils';
 import { formatDateTick, formatDateLabel, useChartTheme, useChartMotion, CHART_Y_DOMAIN } from '@/lib/chartTheme';
 import { DayStepper, NoTrendData } from './DayStepper';
 
@@ -63,7 +63,11 @@ export function CategoryTrendLine({ data, selectedDate, onSelectDate }: Category
             formatter={(value: unknown, name: unknown) => [formatCurrency(Number(value ?? 0)), String(name ?? '')]}
             labelFormatter={formatDateLabel}
           />
-          <Legend wrapperStyle={{ ...CHART_LEGEND_STYLE, paddingTop: '8px' }} />
+          <Legend
+            wrapperStyle={{ ...CHART_LEGEND_STYLE, paddingTop: '8px' }}
+            // Recharts colours the label with the stroke; text takes the ink.
+            formatter={(value: string) => <span style={{ color: getCategoryTextColor(value) }}>{value}</span>}
+          />
           {activeIndex >= 0 && <ReferenceLine x={String(data[activeIndex].date)} stroke={COLOR_MUTED_BAR} strokeDasharray="3 3" />}
           {categories.map((cat) => (
             <Line

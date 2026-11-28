@@ -8,7 +8,7 @@ import { SpectrumCard, SpectrumCardSkeleton } from '@/components/ui/SpectrumCard
 import { cn } from '@/lib/utils';
 import { LoadFailed } from '@/components/ui/LoadFailed';
 import { Skeleton } from '@/components/ui/skeleton';
-import { getGoalTone } from '@/lib/utils';
+import { getGoalTone, getInkColor } from '@/lib/utils';
 import { springs } from '@/lib/motionPresets';
 import { useChartTheme } from '@/lib/chartTheme';
 import { formatRange } from './format';
@@ -138,7 +138,7 @@ export function HealthScoreCard() {
                   <span className="font-medium text-foreground">{pillar.label}</span>
                   <span className="text-xs text-muted tabular-nums ml-2">{pillarValue(key, pillar.value, pillar.benchmark)}</span>
                 </p>
-                <span className="text-sm font-semibold tabular-nums" style={{ color }}>{pillar.score}/{pillar.max}</span>
+                <span className="text-sm font-semibold tabular-nums" style={{ color: getInkColor(color) }}>{pillar.score}/{pillar.max}</span>
               </div>
               <div className="h-1.5 rounded-full bg-foreground/10 overflow-hidden">
                 <m.div
