@@ -22,9 +22,9 @@ function merchantInitialColor(name: string): string {
 }
 
 const SORT_OPTIONS = [
-  { value: 'total_spent',       label: 'Total Spent' },
+  { value: 'total_spent',       label: 'Total spent' },
   { value: 'transaction_count', label: 'Transactions' },
-  { value: 'last_seen',         label: 'Last Seen' },
+  { value: 'last_seen',         label: 'Last seen' },
   { value: 'merchant_name',     label: 'Name' },
 ];
 

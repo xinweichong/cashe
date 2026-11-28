@@ -70,7 +70,7 @@ test('handled entries can be hidden, inspected, and returned to Review', async (
   fireEvent.click(await screen.findByRole('button', { name: 'Mark handled' }));
   await screen.findByText('No capture issues on this page.');
   expect(briefingApi.resolveCapture).toHaveBeenCalledWith(20, true);
-  fireEvent.click(screen.getByRole('checkbox', { name: 'Show handled Telegram entries' }));
+  fireEvent.click(screen.getByRole('switch', { name: 'Show handled Telegram entries' }));
   expect(await screen.findByText('Telegram entry · failed · Handled')).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'Return to Review' }));
   expect(await screen.findByRole('button', { name: 'Mark handled' })).toBeTruthy();

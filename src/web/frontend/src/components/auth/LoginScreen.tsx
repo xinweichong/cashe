@@ -37,7 +37,7 @@ export function LoginScreen() {
         {/* Brand */}
         <div className="flex flex-col items-center gap-3">
           <CasheWordmark size={72} />
-          <span className="text-base font-medium text-muted">Cash, caught.</span>
+          <span className="text-base font-medium text-muted">cash, caught.</span>
         </div>
 
         {/* Form card */}

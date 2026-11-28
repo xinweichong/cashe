@@ -2,6 +2,7 @@ import { WalletCredential } from './WalletCredential';
 import { useState, useEffect, useRef } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
 import { api } from '@/api/client';
 
 interface WelcomeStepProps {
@@ -75,7 +76,7 @@ export function WelcomeStep({
 
       <div className="flex justify-end">
         <Button onClick={handleGetStarted} disabled={loading}>
-          {loading ? 'Saving…' : 'Get Started →'}
+          {loading ? 'Saving…' : 'Get started'}
         </Button>
       </div>
     </div>
@@ -157,7 +158,7 @@ export function GmailStep({ onComplete, onSkip }: StepProps) {
           </Button>
         )}
         <Button onClick={onComplete} disabled={connecting} className={onSkip ? '' : 'ml-auto'}>
-          Continue →
+          Continue
         </Button>
       </div>
     </div>
@@ -192,7 +193,7 @@ export function TelegramStep({ onComplete, onSkip }: StepProps) {
           }
         }, 2000);
       } catch {
-        setError('Couldn\'t generate link code — try refreshing.');
+        setError('Couldn\'t generate link code. Try refreshing.');
       }
     };
     initStep();
@@ -251,7 +252,7 @@ export function TelegramStep({ onComplete, onSkip }: StepProps) {
           </Button>
         )}
         <Button onClick={onComplete} className={onSkip ? '' : 'ml-auto'}>
-          Continue →
+          Continue
         </Button>
       </div>
     </div>
@@ -309,10 +310,10 @@ export function AppleWalletStep({ onComplete, onSkip }: StepProps) {
               </Button>
             </div>
           ) : (
-            <div className="h-9 rounded-[10px] bg-fill-press animate-pulse" />
+            <Skeleton className="h-9 rounded-[10px]" />
           )}
           <Button variant="outline" onClick={() => window.open(CASHE_SHORTCUT_URL, '_blank')}>
-            Add cashe Shortcut to iPhone →
+            Add cashe Shortcut to iPhone
           </Button>
         </div>
 
@@ -331,10 +332,10 @@ export function AppleWalletStep({ onComplete, onSkip }: StepProps) {
           </p>
           <ol className="text-sm text-muted space-y-1 list-decimal list-inside">
             <li>Tap the <span className="text-foreground">Automation</span> tab (bottom of screen)</li>
-            <li>Tap <span className="text-foreground">+</span> → New Automation</li>
+            <li>Tap <span className="text-foreground">+</span>, then New Automation</li>
             <li>Under Personal, tap <span className="text-foreground">Transaction</span></li>
             <li>Select the card(s) you want to track</li>
-            <li>Tap Next → Add Action → search <span className="text-foreground">"Run Shortcut"</span></li>
+            <li>Tap Next, then Add Action, and search <span className="text-foreground">"Run Shortcut"</span></li>
             <li>Select <span className="text-foreground">cashe</span> from the list</li>
             <li>Turn off <span className="text-foreground">"Ask Before Running"</span></li>
             <li>Tap <span className="text-foreground">Done</span></li>
@@ -342,7 +343,7 @@ export function AppleWalletStep({ onComplete, onSkip }: StepProps) {
         </div>
 
         <div className="border-t border-border" />
-        <p className="text-sm text-muted">Done — I'll confirm when your first transaction arrives.</p>
+        <p className="text-sm text-muted">Done. I'll confirm when your first transaction arrives.</p>
       </div>
 
       <div className="flex justify-between">
@@ -352,7 +353,7 @@ export function AppleWalletStep({ onComplete, onSkip }: StepProps) {
           </Button>
         )}
         <Button onClick={onComplete} className={onSkip ? '' : 'ml-auto'}>
-          Done → Go to Dashboard
+          Done
         </Button>
       </div>
     </div>

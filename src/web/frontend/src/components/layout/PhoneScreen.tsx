@@ -86,11 +86,14 @@ export function PhoneScreen<T extends string>({ navBar, summary, views, view, on
           <TabsContent key={v.value} value={v.value} className={cn('relative mt-0 min-h-0 flex-1', LARGER_VIEW)}><ViewScroller>{v.panel}</ViewScroller></TabsContent>
         ))}
       </div>
-      <div className="shrink-0 px-4 pt-2 pb-1">
-        <TabsList aria-label={label} className="flex w-full">
-          {views.map((v) => <TabsTrigger key={v.value} value={v.value} className="flex-1">{v.label}</TabsTrigger>)}
-        </TabsList>
-      </div>
+      {/* A switcher with one view has nothing to switch. */}
+      {views.length > 1 && (
+        <div className="shrink-0 px-4 pt-2 pb-1">
+          <TabsList aria-label={label} className="flex w-full">
+            {views.map((v) => <TabsTrigger key={v.value} value={v.value} className="flex-1">{v.label}</TabsTrigger>)}
+          </TabsList>
+        </div>
+      )}
     </Tabs>
   );
 }

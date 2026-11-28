@@ -129,7 +129,7 @@ export function useDeleteTransaction() {
     onError: (_err, _id, ctx) => {
       if (!ctx) return;
       restore(qc, ctx.snapshots);
-      toast("Couldn't delete — restored.");
+      toast("Couldn't delete, so it was restored.");
     },
     onSettled: () => invalidateSpendingQueries(qc),
   });

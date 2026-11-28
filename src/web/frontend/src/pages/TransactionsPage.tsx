@@ -326,7 +326,7 @@ export function TransactionsPage() {
     const conflicts = results.filter((r) => r.status === 'conflict');
     const errors = results.filter((r) => r.status === 'error');
     let message = `Updated ${ok.length}.`;
-    if (conflicts.length) message += ` ${conflicts.length} skipped — edited elsewhere.`;
+    if (conflicts.length) message += ` ${conflicts.length} skipped because they were edited elsewhere.`;
     if (errors.length) message += ` ${errors.length} failed.`;
     toast(message);
     setLastBulkUndo(

@@ -76,7 +76,7 @@ test('Worth a look and Financial health open their full views, with a way back',
   await page.locator('header').getByRole('link', { name: 'Explore', exact: true }).click();
   await page.getByRole('link', { name: /Financial health 91 out of 100/ }).click();
   await expect(page).toHaveURL(/\/explore\/health$/);
-  await expect(page.getByText('Savings Rate')).toBeVisible();
+  await expect(page.getByText('Savings rate')).toBeVisible();
   await page.screenshot({ path: 'e2e/screenshots/explore-health-desktop.png', fullPage: true });
 });
 

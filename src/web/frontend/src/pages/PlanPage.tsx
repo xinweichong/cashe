@@ -42,7 +42,7 @@ import { QueryState } from '@/components/ui/QueryState';
 const amountBasisLabels: Record<'matched_charge' | 'user' | 'unknown', string> = {
   matched_charge: 'Amount based on your last confirmed charge',
   user: 'Amount you set',
-  unknown: 'Amount unknown — no confirmed charge yet',
+  unknown: 'Amount unknown, no confirmed charge yet',
 };
 
 const WEEKDAY_LABELS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
@@ -101,7 +101,7 @@ function ProjectionComposition({ data }: { data: MonthForecast }) {
       <ProjectionBar data={data} />
       <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
         <span className="inline-flex items-center gap-1.5"><StatusDot tone="saved" />Recorded {formatMoney(data.recorded_actual)}</span>
-        <span className="inline-flex items-center gap-1.5"><StatusDot tone="active" />Scheduled, estimated {formatMoney(data.confirmed_commitments)}</span>
+        {data.confirmed_commitments.minor_units !== 0 && <span className="inline-flex items-center gap-1.5"><StatusDot tone="active" />Scheduled, estimated {formatMoney(data.confirmed_commitments)}</span>}
         <span className="inline-flex items-center gap-1.5"><StatusDot tone="notable" />Rest of month, estimated {formatMoney(data.remaining_variable_estimate)}</span>
       </div>
     </div>
@@ -359,7 +359,6 @@ export function PlanPage() {
   const setOffset = (value: number) => updateParams({ offset: value ? String(value) : null });
   const setShowCalendarMobile = (open: boolean) => updateParams({ view: open ? 'calendar' : null });
   const selectedDate = search.get('date');
-  const calendarMonth = search.get('month') || toDateStr(new Date()).slice(0, 7);
 
   // The open detail: exactly one of these params is set at a time. Setting
   // one clears the others, so deep links (e.g. Explore's "review this
@@ -392,6 +391,11 @@ export function PlanPage() {
     refetchOnMount: 'always',
   });
   const report = query.data;
+  // With nothing due this month, open the calendar on the first upcoming charge.
+  const thisMonth = toDateStr(new Date()).slice(0, 7);
+  const firstUpcomingMonth = report?.items.map((item) => item.date.slice(0, 7)).sort()[0];
+  const calendarMonth = search.get('month')
+    || (firstUpcomingMonth && !report?.items.some((item) => item.date.startsWith(thisMonth)) ? firstUpcomingMonth : thisMonth);
   // After a dismissal removes a charge, its controls unmount and focus is
   // lost; once the refreshed report renders, move focus to the agenda.
   const agendaFocusPending = useRef(false);

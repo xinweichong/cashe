@@ -23,23 +23,22 @@ export function WorthALookCard() {
 
   return (
     <PageCard
-      title="Worth a look"
       contentClassName="p-0"
       action={count > 0 && <Badge tone="notable">{count}</Badge>}
     >
       {isError && !data ? (
-        <div role="alert" className="p-4 pt-0"><LoadFailed onRetry={() => void refetch()} /></div>
+        <div role="alert" className="p-4"><LoadFailed onRetry={() => void refetch()} /></div>
       ) : !data ? (
-        <div role="status" className="p-4 pt-0"><span className="sr-only">Loading…</span><Skeleton className="h-24 w-full" /></div>
+        <div role="status" className="p-4"><span className="sr-only">Loading…</span><Skeleton className="h-24 w-full" /></div>
       ) : !count ? (
-        <p className="text-sm text-muted px-4 pb-4">
+        <p className="text-sm text-muted p-4">
           Nothing stands out so far this month. Charges well above a merchant's usual amount, and places you have not paid before, will show up here.
         </p>
       ) : (
-        <div>
+        <div className="pt-3">
           {!!data.unusual.length && (
             <section aria-labelledby="worth-unusual">
-              <h3 id="worth-unusual" className="px-4 pb-2 text-sm font-semibold">Larger than usual</h3>
+              <h2 id="worth-unusual" className="px-4 pb-2 text-sm font-semibold">Larger than usual</h2>
               {data.unusual.map((item) => (
                 <ActivityRowShell
                   key={item.transaction_id}
@@ -55,7 +54,7 @@ export function WorthALookCard() {
           )}
           {!!data.new_merchants.length && (
             <section aria-labelledby="worth-new" className={data.unusual.length ? 'pt-3' : undefined}>
-              <h3 id="worth-new" className="px-4 pb-2 text-sm font-semibold">First time here</h3>
+              <h2 id="worth-new" className="px-4 pb-2 text-sm font-semibold">First time here</h2>
               {data.new_merchants.map((item) => (
                 <ActivityRowShell
                   key={item.merchant}

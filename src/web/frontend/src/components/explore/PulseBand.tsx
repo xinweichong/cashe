@@ -40,7 +40,7 @@ export function PulseBand({ facts }: { facts: SpendingFacts | undefined }) {
 
   const spentNote = current.unresolved_count
     ? `${current.unresolved_count} ${current.unresolved_count === 1 ? 'record needs' : 'records need'} review`
-    : `${current.transaction_count} ${current.transaction_count === 1 ? 'record' : 'records'}${current.status === 'indicative' ? ' · includes indicative FX' : ''}`;
+    : `${current.transaction_count} ${current.transaction_count === 1 ? 'record' : 'records'}${current.status === 'indicative' ? ', includes indicative FX' : ''}`;
 
   const netNote = current.recorded_net_flow
     ? `${formatChange(current.recorded_net_flow)} after spending`
@@ -53,7 +53,7 @@ export function PulseBand({ facts }: { facts: SpendingFacts | undefined }) {
       <StatCard
         label="Spent this month"
         value={formatMoney(current.spending)}
-        subtext={`${formatRange(current.start, current.end)} · ${spentNote}`}
+        subtext={<>{formatRange(current.start, current.end)}<br />{spentNote}</>}
         href={evidenceHref(current)}
       />
       <StatCard

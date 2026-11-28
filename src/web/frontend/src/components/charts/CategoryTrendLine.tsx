@@ -78,7 +78,7 @@ export function CategoryTrendLine({ data, selectedDate, onSelectDate }: Category
               dataKey={cat}
               stroke={getCategoryColor(cat)}
               strokeWidth={2}
-              dot={{ r: 2, fill: getCategoryColor(cat) }}
+              dot={false}
               activeDot={{ r: 4 }}
               connectNulls
             />

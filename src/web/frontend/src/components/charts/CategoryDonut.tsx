@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 import { MONEY_TONE_CLASS } from '@/lib/moneyTone';
-import { cn, getCategoryColor, formatCurrency } from '@/lib/utils';
+import { cn, getCategoryColor, formatCurrency, formatCurrencyWhole } from '@/lib/utils';
 import { SelectableRow } from '@/components/ui/selectable-row';
 import { Button } from '@/components/ui/button';
 import { useChartMotion, useChartTheme } from '@/lib/chartTheme';
@@ -78,7 +78,7 @@ export function CategoryDonut({ data, selected, onSelect, onViewTransactions, sh
   }
 
   return (
-    <div className={cn(compact ? 'flex flex-row items-center gap-3' : 'flex flex-col items-center gap-6', !compact && layout === 'row' && 'sm:flex-row sm:items-center')}>
+    <div className={cn(compact ? 'flex flex-row items-center gap-3 @max-[20rem]:flex-col' : 'flex flex-col items-center gap-6', !compact && layout === 'row' && 'sm:flex-row sm:items-center')}>
       <div className={cn(compact ? 'relative w-[112px] h-[112px] shrink-0' : 'relative w-full max-w-[220px] h-[220px]', !compact && layout === 'row' && 'shrink-0')}>
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
@@ -116,7 +116,7 @@ export function CategoryDonut({ data, selected, onSelect, onViewTransactions, sh
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <div className={cn('text-center', compact ? 'px-2' : 'px-4')}>
             {compact ? (
-              <p className="text-xs text-muted truncate max-w-[72px]">{selectedDatum ? `${total > 0 ? Math.round((selectedDatum.total / total) * 100) : 0}%` : 'Mix'}</p>
+              <p className="text-xs text-muted truncate max-w-[72px]">{selectedDatum ? `${total > 0 ? Math.round((selectedDatum.total / total) * 100) : 0}%` : formatCurrencyWhole(total)}</p>
             ) : selectedDatum ? (
               <>
                 <p className="text-xs text-muted truncate max-w-[140px]">{selectedDatum.category}</p>
@@ -133,7 +133,7 @@ export function CategoryDonut({ data, selected, onSelect, onViewTransactions, sh
         </div>
       </div>
 
-      <div className="w-full min-w-0 flex flex-col gap-6">
+      <div className="w-full min-w-0 flex-1 flex flex-col gap-6">
       {showLegend && (
         <ul className="w-full space-y-1" data-testid="category-donut-legend">
           {(compact ? top.slice(0, 3) : sliceData).map((item) => {

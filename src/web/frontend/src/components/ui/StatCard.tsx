@@ -36,7 +36,7 @@ interface StatCardProps {
   delta?: { value: number; label?: string; invert?: boolean };
   sparklineData?: number[];
   hero?: boolean;
-  subtext?: string;
+  subtext?: ReactNode;
   className?: string;
   /** Makes the whole tile a link (CardLink treatment). */
   href?: string;

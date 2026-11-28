@@ -233,7 +233,7 @@ function HomeCockpit({ data, needsALook, withReturn }: { data: HomeBriefing; nee
             ? <p className="text-sm text-muted">Couldn’t load the daily trend. <RetryLink onRetry={() => void trend.refetch()} /></p>
             : <Skeleton className="h-[220px] w-full" />}
       </PageCard>
-      <PageCard title="Where it went" className="lg:col-span-4" action={<Link to="/explore?mode=by-category" className="text-sm text-teal">Explore</Link>}>
+      <PageCard title="Where it went" className="lg:col-span-4" action={<Link to="/explore?mode=by-category" className="-my-3 inline-flex min-h-11 items-center text-sm text-teal">Explore</Link>}>
         {breakdown.data
           ? <CategoryDonut data={totals} selected={null} onSelect={(c) => c && navigate(withReturn(evidenceLink(period, c)))} showLegend size="compact" />
           : breakdown.isError
@@ -242,13 +242,13 @@ function HomeCockpit({ data, needsALook, withReturn }: { data: HomeBriefing; nee
       </PageCard>
 
       <div className="lg:col-span-4">{needsALook}</div>
-      <ListGroup className="lg:col-span-4" title="Coming up" action={<Link to="/plan" className="text-teal">Plan</Link>}>
+      <ListGroup className="lg:col-span-4" title="Coming up" action={<Link to="/plan" className="-my-3 inline-flex min-h-11 items-center text-teal">Plan</Link>}>
         {upcoming.length ? upcoming.slice(0, 4).map((item) => (
           <ListRow key={item.id} to="/plan" title={item.label} subtitle={formatShortDate(item.date)}
             {...(item.amount ? { amount: formatMoney(item.amount), amountTone: 'estimate' as const } : { value: 'Amount unknown' })} />
         )) : <ListRow title="Nothing scheduled" subtitle="Subscriptions’ charges appear here" />}
       </ListGroup>
-      <ListGroup className="lg:col-span-4" title="Latest" action={<Link to="/activity" className="text-teal">Activity</Link>}>
+      <ListGroup className="lg:col-span-4" title="Latest" action={<Link to="/activity" className="-my-3 inline-flex min-h-11 items-center text-teal">Activity</Link>}>
         {recent.length ? recent.slice(0, 4).map((item) => (
           <ListRow key={item.id} to={`/activity/${item.id}`} leading={<CategoryAvatar category={item.category} className="rounded-full" />}
             title={item.merchant || 'Unnamed'}

@@ -5,7 +5,8 @@ import { cn } from '@/lib/utils';
 
 // ── PageCard ──────────────────────────────────────────────────────────────────
 interface PageCardProps {
-  title: string;
+  /** Omit on a pushed page whose nav bar already names the content. */
+  title?: string;
   action?: ReactNode;
   children: ReactNode;
   className?: string;
@@ -20,11 +21,13 @@ export function PageCard({ title, action, children, className, contentClassName,
   // apply to the whole section; the surface stretches to fill a grid cell.
   const headingId = useId();
   return (
-    <section aria-labelledby={headingId} className={cn('flex min-w-0 flex-col', className)}>
-      <div className={cn('mb-1.5 flex items-baseline justify-between gap-2 px-1', headerClassName)}>
-        <h2 id={headingId} className="min-w-0 font-display text-lg font-bold tracking-[-0.01em] text-foreground">{title}</h2>
-        {action && <div className="ml-2 shrink-0 text-sm">{action}</div>}
-      </div>
+    <section aria-labelledby={title ? headingId : undefined} className={cn('flex min-w-0 flex-col', className)}>
+      {(title || action) && (
+        <div className={cn('mb-1.5 flex items-baseline justify-between gap-2 px-1', headerClassName)}>
+          {title && <h2 id={headingId} className="min-w-0 font-display text-lg font-bold tracking-[-0.01em] text-foreground">{title}</h2>}
+          {action && <div className="ml-auto shrink-0 pl-2 text-sm">{action}</div>}
+        </div>
+      )}
       <div className="@container flex-1 overflow-hidden rounded-group bg-card text-foreground">
         <div className={cn('p-4', contentClassName)}>{children}</div>
       </div>

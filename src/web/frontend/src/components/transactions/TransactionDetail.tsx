@@ -267,8 +267,8 @@ export function TransactionDetail({
                 Changes this record only. The category and future merchant rules are separate choices.
                 {(type === 'refund' || type === 'transfer') && (
                   <> {type === 'refund'
-                    ? 'Refund reduces spending in this record’s own period — it won’t change the original purchase.'
-                    : 'Transfer excludes this from spending and income entirely — for moving money between your own accounts, like a card repayment.'}</>
+                    ? 'Refund reduces spending in this record’s own period. It won’t change the original purchase.'
+                    : 'Transfer excludes this from spending and income entirely. Use it for moving money between your own accounts, like a card repayment.'}</>
                 )}
               </p>
             </div>

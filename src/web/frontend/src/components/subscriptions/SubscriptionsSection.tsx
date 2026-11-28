@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { Plus } from 'lucide-react';
+import { Plus, TriangleAlert } from 'lucide-react';
 import { api } from '@/api/client';
 import { PageCard } from '@/components/ui/cards';
 import { Button } from '@/components/ui/button';
@@ -99,8 +99,8 @@ export function SubscriptionsSection({ selectedSubId, onSelectSub }: Subscriptio
         }
       >
         {summary && summary.possibly_cancelled_count > 0 && (
-          <p className="px-4 pt-3 pb-2 text-xs text-warning">
-            ⚠ {summary.possibly_cancelled_count} subscription
+          <p className="flex items-center gap-1.5 px-4 pt-3 pb-2 text-xs text-warning">
+            <TriangleAlert className="w-3.5 h-3.5 shrink-0" aria-hidden />{summary.possibly_cancelled_count} subscription
             {summary.possibly_cancelled_count === 1 ? '' : 's'} may have been cancelled
           </p>
         )}

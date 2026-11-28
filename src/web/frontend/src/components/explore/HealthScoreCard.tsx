@@ -69,7 +69,7 @@ export function HealthSpectrum({ className }: { className?: string }) {
         value={score ?? '—'}
         valueSuffix={score != null ? data.grade : undefined}
         caption={score != null
-          ? `${data.income ? `Spent ${formatMoney(data.spending)} of ${formatMoney(data.income)} income · ` : ''}50/30/20 rule${data.status === 'partial' ? ` · ${data.unresolved_count} left out` : ''}`
+          ? `${data.income ? `Spent ${formatMoney(data.spending)} of ${formatMoney(data.income)} income, by the ` : ''}50/30/20 rule${data.status === 'partial' ? `, ${data.unresolved_count} left out` : ''}`
           : tooEarly ? 'Too early in the month for a score. Check back after the first week.' : 'No income recorded this month, so there is no score yet'}
         progress={score != null ? score / 100 : undefined}
         progressLabel="Health score"
@@ -122,7 +122,7 @@ export function HealthScoreCard() {
           <p className="text-sm text-muted mt-1">
             {data.income && <>Spent {formatMoney(data.spending)} of {formatMoney(data.income)} income</>}
           </p>
-          <p className="text-xs text-muted mt-0.5">{formatRange(data.start, data.end)} · 50/30/20 rule</p>
+          <p className="text-xs text-muted mt-0.5">{formatRange(data.start, data.end)}, by the 50/30/20 rule</p>
         </div>
       </div>
       <ul className="space-y-3">
@@ -162,9 +162,5 @@ export function HealthScoreCard() {
     </div>
   );
 
-  return score != null && score >= 70 ? (
-    <PageCard title="Financial health" action={monthSelect}>{content}</PageCard>
-  ) : (
-    <PageCard title="Financial health" action={monthSelect}>{content}</PageCard>
-  );
+  return <PageCard action={monthSelect}>{content}</PageCard>;
 }

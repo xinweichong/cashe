@@ -165,7 +165,7 @@ function AdminDashboard({ token, onLogout }: { token: string; onLogout: () => vo
       setUsers(list);
       setLoadError('');
     } catch (err) {
-      setLoadError(err instanceof Error ? err.message : 'Couldn\'t load this — try refreshing.');
+      setLoadError(err instanceof Error ? err.message : 'Couldn\'t load this. Try refreshing.');
     }
   };
 
@@ -187,7 +187,7 @@ function AdminDashboard({ token, onLogout }: { token: string; onLogout: () => vo
       setNewUsername('');
       loadUsers();
     } catch (err) {
-      setCreateError(err instanceof Error ? err.message : 'Couldn\'t create user — try again.');
+      setCreateError(err instanceof Error ? err.message : 'Couldn\'t create user. Try again.');
     } finally {
       setCreateLoading(false);
     }
@@ -202,7 +202,7 @@ function AdminDashboard({ token, onLogout }: { token: string; onLogout: () => vo
       setResetTarget(null);
       setResetPassword('');
     } catch (err) {
-      setResetError(err instanceof Error ? err.message : 'Couldn\'t reset password — try again.');
+      setResetError(err instanceof Error ? err.message : 'Couldn\'t reset password. Try again.');
     } finally {
       setResetLoading(false);
     }
