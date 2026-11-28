@@ -327,8 +327,6 @@ The `IngestionPipeline` is instantiated per-user inside `UserManager._build_cont
 - After an approved addition, put it in the appropriate shared module, migrate the agreed consumers, and update the design-language registry with usage, states and approval context. Never leave a new page-local copy as a competing standard.
 - In each UI change summary, name reused components, approved additions (if any), and the visual/interaction checks run. Existing duplicated code is migration debt, not precedent for new duplication.
 
-The [production-polish surface audit](docs/plans/2026-09-17-cashe-production-experience-polish.md#mandatory-first-pass-ui-surface-audit-and-consolidation) names the current duplicates and migration targets. Its consolidation work precedes new polish; missing primitives listed there remain approval-gated.
-
 ### Tech Stack
 
 React 19 + TypeScript + Vite. Tailwind CSS v4 (`@theme` block in `index.css` — no config file). Recharts for all charts. Radix UI primitives (Dialog, Select, DropdownMenu, Tabs, Separator, Slot). shadcn/ui component patterns with CVA (class-variance-authority). lucide-react for all icons. TanStack Query for server state. Frontend root: `src/web/frontend/src/`.

@@ -61,14 +61,16 @@ docs/agents/
 .claude/skills/
 .claude/agents/
 .codex/
+.claude/settings*.json
 
-# Impeccable local state and generated output (design.json, surfaces/ and critique/ stay tracked)
+# Impeccable local state and generated output (design.json and surfaces/ stay tracked)
 .impeccable/config.local.json
 .impeccable/hook.cache.json
 .impeccable/live/
 .impeccable/mocks/
 .impeccable/review/
 .impeccable/questions/
+.impeccable/critique/
 
 # ui-craft audit screenshots
 docs/ui-craft/shots/
