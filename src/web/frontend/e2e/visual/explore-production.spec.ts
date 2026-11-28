@@ -60,7 +60,6 @@ test('merged Explore dashboard: pulse band, signals and health above the pattern
       expect(overflow).toBeLessThanOrEqual(0);
       await page.waitForTimeout(600);
       await page.screenshot({ path: `e2e/screenshots/explore-${viewport.name}-${theme}.png`, fullPage: true });
-      if (theme === 'dark' && viewport.name === 'desktop') await page.screenshot({ path: '../../../.impeccable/review/explore-desktop.png', fullPage: true });
     }
   }
 });

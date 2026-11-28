@@ -430,7 +430,7 @@ Utility classes defined in `src/web/frontend/src/index.css` under `@layer compon
 
 ### Navigation Pattern
 
-**HIG alignment (Direction B, step 3, 2026-10-01; plan `docs/plans/2026-09-30-hig-alignment.md`).**
+**HIG alignment (Direction B, step 3, 2026-10-01).**
 - **Sidebar (P2, `Sidebar.tsx`):** a frosted panel inset 0.5rem from the window edge (`chrome-frosted rounded-group`). It's an icon rail at `md` and expanded at `lg`. The toggle button or ⌘⌥S overrides that, remembered per device (`cashe-sidebar`). Review (with the "to check" count) and Settings are sidebar items on md+, and `ProfileMenu showDestinations={false}` drops them from the menu there.
 - **Phone tab bar (P1, `BottomTabs.tsx`):** a floating frosted capsule. Home carries the count from `useAttentionCount`. `main` pads by `TAB_BAR_CLEARANCE` (`pb-20 md:pb-0`; `body` already pads the safe area). `main` is `overflow-x-clip`, not `overflow-hidden`, so `NavBar`/`Toolbar` can stick.
 - **Shell background:** `chrome-wash` replaces `shell-wash`. The phone top bar stays (frosted) until each tab root carries its own `NavBar` (steps 4–10).
@@ -449,7 +449,7 @@ Old classic URLs (`/transactions`, `/analytics`, `/merchants`, `/finance`) redir
 
 ### Dashboard Layout Principles
 
-HIG alignment (Direction B, 2026-10-01; plan `docs/plans/2026-09-30-hig-alignment.md`) replaced the viewport-filling grid pages. The `page-grid-*`, `area-*` and `grid-scroll-panel` utilities were removed.
+HIG alignment (Direction B, 2026-10-01) replaced the viewport-filling grid pages. The `page-grid-*`, `area-*` and `grid-scroll-panel` utilities were removed.
 
 1. **Phone tab roots are one screen (phone quick view, approved 2026-10-06).** Below `md`, Home, Plan and Explore render through `PhoneScreen` (`components/layout/PhoneScreen.tsx`): the large-title `NavBar`, a summary (the spectrum card and a `PhoneSummaryLine`), one view at a time, and the view switcher (`Tabs`) in the thumb band above the tab bar. The page never scrolls; a tall view scrolls inside itself with a fade at its foot, and the Larger text size falls back to page scrolling. The chosen view lives in `?view=` (Home) or `?lens=` (Plan, Explore). Charts show without a tap; explanations stay on the md+ layout and pushed pages, and phone-only sentences are hidden with `max-md:hidden`. Activity keeps its scrolling list under a fixed header: the large title, actions, search, filters and the view switch never move, and only the purchases scroll (inside `PHONE_SCREEN_HEIGHT`), so the keyboard never covers search (approved 2026-10-07). Money figures use the colour roles in `lib/moneyTone.ts` (`ListRow amountTone`): tangerine spend, teal money in or left and decreases, coral increases and overspend, honey estimates; per-purchase amounts stay neutral, and category names on phone rows use `getCategoryTextColor`. iPad and desktop are unchanged.
 2. **iPad and desktop use their space (desktop pass, approved 2026-10-07).** Home is a cockpit (`HomeCockpit`): the month card with income, left-after-spending and month-comparison `StatCard`s, then the daily trend and compact category donut, then Needs a look (with the last-capture footnote), Coming up and the latest purchases; two columns at md, twelve at lg. Activity's empty detail pane is `ActivitySummary` (this month from the shared facts: tiles, spending by day, by category, top merchants), which says when the list is narrowed because it always covers the whole month. Plan is two columns from lg: projection and Upcoming (calendar beside compact charge rows whose actions live in the charge detail) on the left, savings tiles, budgets, goals, subscriptions, recurring and trips on the right. Explore puts the health card and four month figures in one row (2×2 below xl) and collapses an empty Worth a look to one row.
@@ -558,6 +558,14 @@ Test files: `test_storage.py`, `test_categorizer.py`, `test_parsers.py`, `test_t
 - No co-author lines in commits
 - Use conventional commit prefixes: `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`
 - Keep messages concise — describe what and why, not how
+
+## What Gets Committed
+
+The repository holds what stays true about the current system. `develop` merges into `main`, so this applies on every branch.
+
+- **Commit:** code, tests, migrations and scripts; `README.md`, `CHANGELOG.md`, `AGENTS.md`, `DESIGN.md`, `PRODUCT.md`; `docs/design-language.md`, `docs/setup-guide.md` and `docs/operations/` (how the running system works). Update them when behaviour changes.
+- **Keep local (gitignored):** dated working documents (plans, specs, audits, progress logs, proposals, critiques, mockups, review screenshots and generated reports) in `docs/plans/`, `docs/superpowers/`, `docs/ui-craft/` and `docs/reports/`; and agent tooling installs and local config (`.agents/`, `.codex/`, `.impeccable/`, `docs/agents/`, and `.claude/` skills, agents and settings).
+- **Never link to local docs** from code, tests or committed docs. When a plan's reasoning still matters, write it where it applies: the code comment, `AGENTS.md`, `DESIGN.md` or `docs/operations/`. The one exception is "Agent skills" below, which points local skills at their local config.
 
 ## Common Modifications
 

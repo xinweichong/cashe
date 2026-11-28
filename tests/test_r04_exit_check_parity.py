@@ -1,6 +1,6 @@
 """R04 exit-check parity tests.
 
-R04's exit checks (docs/plans/2026-09-09-cashe-completion-roadmap.md) ask:
+R04's exit checks ask:
 "The same fixture produces equal money/classification on Home, Explore,
 Activity day totals, finance views, Telegram, and exports. Test refunds
 across months, transfers/card repayments, sparse income, timezone offsets,

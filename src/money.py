@@ -1,8 +1,7 @@
 """Canonical money domain: currency exponent lookup, integer minor-unit
 conversion, Decimal arithmetic, explicit rounding.
 
-Pure and side-effect-free — no database access, no I/O. See
-docs/plans/2026-09-09-cashe-completion-roadmap.md R02.
+Pure and side-effect-free — no database access, no I/O.
 """
 import decimal
 import math

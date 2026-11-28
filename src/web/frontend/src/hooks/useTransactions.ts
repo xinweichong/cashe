@@ -38,8 +38,7 @@ export function useTransactions(params?: Record<string, string | number>, { enab
 // Queries a transaction change can't move. Everything else is invalidated
 // after one — Home, Explore and Plan each read their own shared-facts
 // queries, and an allowlist of those kept falling behind as screens added
-// queries (see "Query invalidation needs journey review" in
-// docs/plans/2026-09-16-cashe-design-restoration-baseline-audit.md).
+// queries.
 // Only mounted queries refetch; the rest are marked stale.
 const UNAFFECTED_BY_SPENDING = new Set([
   'settings', 'currentUser', 'status', 'sessions', 'categories', 'apple-wallet-cards', 'analytics-insight',

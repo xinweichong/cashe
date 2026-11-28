@@ -272,7 +272,7 @@ export interface SessionInfo {
 }
 
 // Legacy analytics response shapes — these endpoints are slated for
-// migration onto shared spending facts; see docs/plans completion roadmap R04.
+// migration onto shared spending facts.
 export interface TrendPoint {
   date: string;
   amount: number;

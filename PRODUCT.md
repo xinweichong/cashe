@@ -1,7 +1,5 @@
 # Product
 
-<!-- impeccable:product-schema 1 -->
-
 ## Platform
 
 web
@@ -44,7 +42,8 @@ cashe removes the friction that stops most people from tracking spending: it cap
 
 - `README.md` — full feature set, architecture diagram, quick-start.
 - `AGENTS.md` — engineering/architecture context and agent working conventions.
-- `docs/design-language.md` — standalone source of truth for brand and visual tokens (existing DESIGN.md-equivalent; not yet recorded under that filename).
+- `DESIGN.md` — design brief, direction, laws in play and the ui-craft allow list.
+- `docs/design-language.md` — standalone source of truth for brand and visual tokens.
 - `CHANGELOG.md` — version history (currently 2.1.0).
 - No fabricated testimonials, pricing, or customer claims exist or should be introduced; this is not a marketed product with external customers.
 

@@ -1,7 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 
-// Verification for the design-language-restoration baseline fixes
-// (docs/plans/2026-09-16-cashe-design-restoration-baseline-audit.md):
+// Verification for the design-language-restoration baseline fixes:
 // type scale, Card geometry, Badge tones, shell wash. Screenshots land in
 // e2e/screenshots/ for manual review; this is not a pixel-diff regression
 // suite (no committed baseline images).

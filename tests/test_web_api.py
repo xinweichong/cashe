@@ -354,8 +354,7 @@ class TestCategoryBreakdownV2:
     async def test_reconciles_with_home_briefing_current_period_total(self, client):
         """The whole point of this endpoint: its category totals must sum to
         the same figure Home's hero shows for the identical period, unlike
-        the since-removed /api/v2/overview/* aggregates (see the increment-3
-        finding in docs/plans/2026-09-16-cashe-design-language-restoration.md)."""
+        the since-removed /api/v2/overview/* aggregates."""
         await client.post("/api/transactions", json={
             "amount": 12.0, "merchant": "A", "category": "Food", "type": "expense",
         })

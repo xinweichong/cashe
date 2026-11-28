@@ -202,8 +202,7 @@ function SpendingOverTime({ compactChips = false }: { compactChips?: boolean }) 
 
   const { data: trend, isError, refetch, isLoading } = useQuery({
     // Shared-facts category_daily_trend (spending_facts.py), not the legacy
-    // getTrendByCategoryV2 SQL — see the increment-3/4 findings in
-    // docs/plans/2026-09-16-cashe-design-language-restoration.md.
+    // getTrendByCategoryV2 SQL.
     queryKey: ['explore-category-trend', monthFacts?.current.start, monthFacts?.current.end, selected.join(',')],
     queryFn: () => api.getCategoryDailyTrendV2(monthFacts!.current.start, monthFacts!.current.end, selected),
     enabled: !!monthFacts && selected.length > 0,
@@ -352,8 +351,7 @@ function MerchantRanking({ facts }: { facts: SpendingFacts | undefined }) {
   const period = facts?.current;
   const { data, isError, refetch } = useQuery({
     // Shared-facts merchant_ranking (spending_facts.py), not the legacy
-    // getMerchantRankingV2 SQL aggregate — see the increment-3 finding in
-    // docs/plans/2026-09-16-cashe-design-language-restoration.md.
+    // getMerchantRankingV2 SQL aggregate.
     queryKey: ['explore-merchants-by-category', category, period?.start, period?.end],
     queryFn: () => api.getMerchantRankingFactsV2(period!.start, period!.end, category || undefined, 10),
     enabled: !!period,

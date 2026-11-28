@@ -1,7 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-// Guards the shared-UI consolidation (docs/plans/2026-09-17-cashe-production-
-// experience-polish.md, U20). It flags regressions for review rather than
+// Guards the shared-UI consolidation (docs/design-language.md §7.0). It flags regressions for review rather than
 // banning native elements: native <button>s remain legitimate inside approved
 // special controls, so each file's current reviewed count is recorded below.
 // Raising a count means a new native command — reuse Button, or record the

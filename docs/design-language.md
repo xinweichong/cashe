@@ -3,9 +3,9 @@
 > **Cashe = cash + cache.** The cash you've spent, caught by the cache.
 > Brand hook: **cash, caught.**
 
-A standalone reference for everyone designing, building, or extending Cashe. This document is the source of truth for tokens, components, and brand. Application of the language to specific pages is covered in [`docs/superpowers/specs/2026-05-11-cashe-application-redesign.md`](superpowers/specs/2026-05-11-cashe-application-redesign.md).
+A standalone reference for everyone designing, building, or extending Cashe. This document is the source of truth for tokens, components, and brand.
 
-> **Direction B: HIG alignment (in progress, v3.1.0).** Cashe now follows Apple's Human Interface Guidelines for structure and behaviour, in the approved Direction B ("Wallet") look. The plan is [`docs/plans/2026-09-30-hig-alignment.md`](plans/2026-09-30-hig-alignment.md), and the approved components are P1–P12. Sections marked **Direction B** below override the older text next to them. During migration the older tokens still exist, marked deprecated, until their last caller moves over.
+> **Direction B: HIG alignment (in progress, v3.1.0).** Cashe now follows Apple's Human Interface Guidelines for structure and behaviour, in the approved Direction B ("Wallet") look. The approved components are P1–P12. Sections marked **Direction B** below override the older text next to them. During migration the older tokens still exist, marked deprecated, until their last caller moves over.
 >
 > In short:
 > - **Spectrum card:** at most one per screen, only at the top of a tab.
@@ -454,7 +454,7 @@ Current registry (paths relative to `src/web/frontend/src/`):
 | Category mix (donut + ranked legend) | `components/charts/CategoryDonut.tsx` | `showLegend` adds the selectable top-5 legend with a "Remaining categories" group. `layout="row"` (approved 2026-09-25 for Home's full-width dashboard) places the legend beside the chart from `sm` up and stacks it below on phones; it changes only placement, not the chart, legend rows or selection. The default `stacked` layout stays for Explore. |
 | Whole-card link | `CardLink` in `components/ui/cards.tsx`; `StatCard` `href` | Approved 2026-09-25 (Explore dashboard) for KPI tiles, the "Worth a look" summary and the Financial health summary. Chevron top-right, 1px lift plus `elev-xs` on hover (plain cards also take `card-hover` fill; glow cards keep their wash), focus ring. Wrap exactly one card; the card must contain no other links or controls, so summary rows inside it are plain. Other surfaces need approval before adopting it. |
 
-**Approved shared owners (2026-09-25).** See [the proposals](plans/2026-09-25-cashe-shared-ui-owner-proposals.md) for rationale and states.
+**Approved shared owners (2026-09-25).**
 
 | Role | Owner | Use |
 |---|---|---|

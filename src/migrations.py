@@ -233,8 +233,7 @@ MIGRATIONS = (
         "CREATE INDEX idx_recurring_suggestions_pending ON recurring_suggestions(chat_id, merchant, frequency, status)",
     )),
     (12, (
-        # Canonical money columns (see docs/plans/2026-09-09-cashe-completion-
-        # roadmap.md R02): additive and nullable only. Nothing is backfilled
+        # Canonical money columns: additive and nullable only. Nothing is backfilled
         # here — a separate tool computes values via src/money.py — and no
         # reader/writer is switched to these columns by this migration.
         # Tables predate the migration system (created by init_db()'s
