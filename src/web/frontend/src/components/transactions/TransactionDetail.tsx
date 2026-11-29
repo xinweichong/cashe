@@ -365,6 +365,7 @@ function QuickCategoryPicker({ tx, categories }: { tx: Transaction; categories: 
               key={cat.name}
               selected={isActive}
               categoryColor={catColor}
+              tintUnselected
               disabled={updateTx.isPending}
               onClick={() => { if (!isActive) updateTx.mutate({ id: tx.id, data: { category: cat.name } }); }}
             >

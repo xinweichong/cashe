@@ -458,7 +458,7 @@ Current registry (paths relative to `src/web/frontend/src/`):
 
 | Role | Owner | Use |
 |---|---|---|
-| Filter / choice chip | `components/ui/choice-chip.tsx` | A pressed toggle (`aria-pressed`) with `neutral`, `warning` or `categoryColor` treatment. Category text is mixed toward foreground to hold 4.5:1 in both themes. Not a command, a read-only label or a panel switch. |
+| Filter / choice chip | `components/ui/choice-chip.tsx` | A pressed toggle (`aria-pressed`) with `neutral`, `warning` or `categoryColor` treatment. A category chip is neutral when unselected; selected, it takes the category tint (20% fill, 55% border) and a 6px leading dot in the raw colour, so the two states never look alike (approved 2026-11-29). `tintUnselected` keeps the tint on unselected chips, for TransactionDetail's quick category picker only, where every option shows its colour. Category text is mixed toward foreground to hold 4.5:1 in both themes. Not a command, a read-only label or a panel switch. |
 | Single-choice form value | `components/ui/segmented-choice.tsx` | Native radios shown as segments on the Tabs track; for form values such as transaction type. |
 | Switch | `components/ui/switch.tsx` | `role="switch"`, 44px hit area, `pending` blocks repeat toggles. The only consumer of `.toggle-on`. |
 | Status dot | `components/ui/StatusDot.tsx` | The §7.4 6px dot in a Badge tone or category colour; meaning lives in the label or adjacent text. |
