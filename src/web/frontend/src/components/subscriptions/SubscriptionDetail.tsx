@@ -6,7 +6,7 @@ import { DetailHeader } from '@/components/ui/detail-panel';
 import { api, type Subscription, type Transaction, type UpcomingTransaction } from '@/api/client';
 import { SubscriptionForm } from './SubscriptionForm';
 import { invalidateSpendingQueries } from '@/hooks/useTransactions';
-import { toDateStr, formatCurrency, formatDate } from '@/lib/utils';
+import { toDateStr, formatCurrency, formatDate, formatShortDate } from '@/lib/utils';
 import { FREQUENCY_LABELS } from '@/lib/subscriptionFrequency';
 import { MiniBarChart } from '@/components/charts/MiniBarChart';
 import { ConfirmDestructive, SectionLabel } from '@/components/ui/detail-panel';
@@ -302,7 +302,7 @@ export function SubscriptionDetail({ subId, onClose }: SubscriptionDetailProps) 
                           <option value="">Choose transaction…</option>
                           {linkCandidates.map((tx: Transaction) => (
                             <option key={tx.id} value={String(tx.id)}>
-                              {tx.transaction_date.slice(0, 10)} · {sgdEquivalent(tx)} · {tx.merchant ?? '—'}
+                              {formatShortDate(tx.transaction_date)} · {sgdEquivalent(tx)} · {tx.merchant ?? '—'}
                             </option>
                           ))}
                         </select>
@@ -407,7 +407,7 @@ function UpcomingRow({ upcoming, recentTxs, onMatch, onDismiss }: UpcomingRowPro
           <option value="">Match to transaction…</option>
           {candidates.map((tx) => (
             <option key={tx.id} value={String(tx.id)}>
-              {tx.transaction_date.slice(0, 10)} · {sgdEquivalent(tx)} · {tx.merchant ?? '—'}
+              {formatShortDate(tx.transaction_date)} · {sgdEquivalent(tx)} · {tx.merchant ?? '—'}
             </option>
           ))}
         </select>

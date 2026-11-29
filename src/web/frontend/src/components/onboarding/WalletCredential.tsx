@@ -48,7 +48,7 @@ export function WalletCredential() {
       </p>
       {token && (
         <div className="space-y-2">
-          <label className="text-sm" htmlFor="wallet-authorization">Authorization header — shown only here</label>
+          <label className="text-sm" htmlFor="wallet-authorization">Authorization header (shown only here)</label>
           <input id="wallet-authorization" className="input-field w-full font-mono" readOnly value={`Bearer ${token}`} onFocus={event => event.target.select()} />
           <p className="text-xs text-muted">Keep this private. You can generate a replacement if you close this screen before saving it.</p>
         </div>

@@ -15,7 +15,7 @@ export function DayStepper({ testId, canPrev, canNext, onStep, children }: {
       <Button type="button" variant="ghost" size="icon" onClick={() => onStep(-1)} disabled={!canPrev} aria-label="Previous day">
         <ChevronLeft size={16} aria-hidden />
       </Button>
-      <p className="text-sm font-mono tabular-nums text-center">{children}</p>
+      <p className="text-sm text-center">{children}</p>
       <Button type="button" variant="ghost" size="icon" onClick={() => onStep(1)} disabled={!canNext} aria-label="Next day">
         <ChevronRight size={16} aria-hidden />
       </Button>
@@ -23,6 +23,6 @@ export function DayStepper({ testId, canPrev, canNext, onStep, children }: {
   );
 }
 
-export function NoTrendData() {
-  return <div className="w-full h-full min-h-[160px] flex items-center justify-center text-muted text-sm">No trend data</div>;
+export function NoTrendData({ children = 'No trend data' }: { children?: ReactNode }) {
+  return <div className="w-full h-full min-h-[160px] flex items-center justify-center text-center text-muted text-sm">{children}</div>;
 }

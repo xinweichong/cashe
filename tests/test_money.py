@@ -1,7 +1,6 @@
 """Golden fixtures for src/money.py — the canonical money domain module.
 
-Pure logic only: no database, no I/O. See docs/plans/2026-09-09-cashe-
-completion-roadmap.md R02.
+Pure logic only: no database, no I/O.
 """
 from decimal import Decimal
 

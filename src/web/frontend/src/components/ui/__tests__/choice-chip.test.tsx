@@ -16,3 +16,20 @@ test('a disabled ChoiceChip does not fire', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Food', pressed: true }));
   expect(onClick).not.toHaveBeenCalled();
 });
+
+test('an unselected category chip is neutral; selected adds the tint and a dot', () => {
+  const { rerender } = render(<ChoiceChip selected={false} categoryColor="#00D4AA">Food</ChoiceChip>);
+  const chip = screen.getByRole('button', { name: 'Food' });
+  expect(chip.style.background).toBe('');
+  expect(chip.querySelector('[data-chip-dot]')).toBeNull();
+  rerender(<ChoiceChip selected categoryColor="#00D4AA">Food</ChoiceChip>);
+  expect(chip.style.background).toContain('color-mix');
+  expect(chip.querySelector('[data-chip-dot]')).not.toBeNull();
+});
+
+test('tintUnselected keeps the category tint on unselected chips, without a dot', () => {
+  render(<ChoiceChip selected={false} tintUnselected categoryColor="#00D4AA">Food</ChoiceChip>);
+  const chip = screen.getByRole('button', { name: 'Food' });
+  expect(chip.style.background).toContain('color-mix');
+  expect(chip.querySelector('[data-chip-dot]')).toBeNull();
+});

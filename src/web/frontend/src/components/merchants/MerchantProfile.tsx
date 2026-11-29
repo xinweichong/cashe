@@ -5,7 +5,7 @@ import { api } from '@/api/client';
 import type { Transaction } from '@/api/client';
 import { ChoiceChip } from '@/components/ui/choice-chip';
 import { Button } from '@/components/ui/button';
-import { formatCurrency, isCreditType } from '@/lib/utils';
+import { formatCurrency, formatShortDate, isCreditType } from '@/lib/utils';
 import { ALL_TAGS } from '@/lib/merchants';
 import { MiniBarChart } from '@/components/charts/MiniBarChart';
 import { DetailHeader, SectionLabel, StatTiles } from '@/components/ui/detail-panel';
@@ -147,10 +147,10 @@ export function MerchantProfile({
       <div className="flex-1 overflow-y-auto p-4 space-y-4">
       {/* Stats row */}
       <StatTiles items={[
-          { label: 'Total Spent', value: formatCurrency(profile.total.minor_units / 100) },
+          { label: 'Total spent', value: formatCurrency(profile.total.minor_units / 100) },
           { label: 'Transactions', value: String(profile.transaction_count) },
           { label: 'Average', value: formatCurrency(profile.avg_amount.minor_units / 100) },
-          { label: 'Last Seen', value: profile.last_seen ?? '—' },]} />
+          { label: 'Last seen', value: profile.last_seen ? formatShortDate(profile.last_seen) : '—' },]} />
 
       {chartData.length > 0 && (
         <MiniBarChart title="Monthly Spend" data={chartData} xKey="month" valueKey="Total" valueLabel="Spent" />

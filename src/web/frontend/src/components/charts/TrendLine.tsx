@@ -1,9 +1,9 @@
-import { useId } from 'react';
+import { useId, type ReactNode } from 'react';
 import {
   AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, Dot,
 } from 'recharts';
 import { formatCurrency, formatShortDate } from '@/lib/utils';
-import { formatDateTick, formatDateLabel, useChartTheme, useChartMotion, CHART_Y_DOMAIN } from '@/lib/chartTheme';
+import { formatDateTick, formatDateLabel, useChartTheme, useChartMotion, CHART_Y_DOMAIN, CHART_Y_TICKS } from '@/lib/chartTheme';
 import { DayStepper, NoTrendData } from './DayStepper';
 
 interface TrendPoint {
@@ -21,9 +21,11 @@ interface TrendLineProps {
   chartHeight?: number;
   /** Grow the plot to fill the parent's height (chartHeight becomes the floor). */
   fill?: boolean;
+  /** Shown instead of a flat line when every day is zero. */
+  empty?: ReactNode;
 }
 
-export function TrendLine({ data, selectedDate, onSelectDate, chartHeight = 160, fill = false }: TrendLineProps) {
+export function TrendLine({ data, selectedDate, onSelectDate, chartHeight = 160, fill = false, empty }: TrendLineProps) {
   const { CHART_AXIS_PROPS, CHART_TOOLTIP_STYLE, COLOR_TEAL } = useChartTheme();
   const gradientId = useId().replace(/:/g, '');
   // Recharts' Area animates its draw-in on its own JS timer, independent of
@@ -32,6 +34,9 @@ export function TrendLine({ data, selectedDate, onSelectDate, chartHeight = 160,
 
   if (!data || data.length === 0) {
     return <NoTrendData />;
+  }
+  if (empty && data.every((d) => d.amount === 0)) {
+    return <NoTrendData>{empty}</NoTrendData>;
   }
 
   const activeDate = selectedDate ?? data[data.length - 1].date;
@@ -63,6 +68,7 @@ export function TrendLine({ data, selectedDate, onSelectDate, chartHeight = 160,
             <YAxis
               {...CHART_AXIS_PROPS}
               domain={CHART_Y_DOMAIN}
+              tickCount={CHART_Y_TICKS}
               tickFormatter={(v: number) => `$${v}`}
             />
             <Tooltip
@@ -105,7 +111,7 @@ export function TrendLine({ data, selectedDate, onSelectDate, chartHeight = 160,
           canNext={activeIndex !== -1 && activeIndex < data.length - 1}
           onStep={step}
         >
-          {formatShortDate(activePoint.date)} · <span className="font-semibold text-foreground">{formatCurrency(activePoint.amount)}</span>
+          {formatShortDate(activePoint.date)} · <span className="font-mono tabular-nums font-semibold text-foreground">{formatCurrency(activePoint.amount)}</span>
         </DayStepper>
       )}
     </div>

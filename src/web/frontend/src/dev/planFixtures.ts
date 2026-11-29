@@ -1,5 +1,4 @@
-// Isolated fixture data for the Plan layout study. See docs/plans/2026-09-16-
-// cashe-design-language-restoration.md §"Prototype milestone".
+// Isolated fixture data for the Plan layout study.
 
 export const PROJECTION = {
   recorded: 498.26,

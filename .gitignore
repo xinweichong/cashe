@@ -56,3 +56,20 @@ docs/superpowers/
 
 # mattpocock
 docs/agents/
+# Vendored agent tooling (installed per machine)
+.agents/
+.claude/skills/
+.claude/agents/
+.codex/
+.claude/settings*.json
+
+# Impeccable (design tooling, fully local)
+.impeccable/
+
+# Dated working documents and generated reports (see AGENTS.md "What Gets Committed")
+docs/plans/
+docs/ui-craft/
+docs/reports/
+
+# Scratch scripts
+*.tmp.mjs

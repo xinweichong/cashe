@@ -201,7 +201,7 @@ export function SettingsPage() {
       await api.updateSettings({ anomaly_multiplier: parseFloat(anomalyMultiplier), velocity_alert_threshold: parseInt(velocityThreshold) });
       refetchSettings();
     } catch (e: unknown) {
-      setSettingsError(e instanceof Error ? e.message : 'Couldn\'t save settings — try refreshing.');
+      setSettingsError(e instanceof Error ? e.message : 'Couldn\'t save settings. Try refreshing.');
     }
   };
 
@@ -238,7 +238,7 @@ export function SettingsPage() {
       if (msg.includes('401') || msg.includes('Current password')) {
         setPwError('Current password is incorrect.');
       } else {
-        setPwError('Couldn\'t change password — try again.');
+        setPwError('Couldn\'t change password. Try again.');
       }
     } finally {
       setPwLoading(false);
@@ -273,7 +273,7 @@ export function SettingsPage() {
 
   const handleDisconnectGmail = () => setPendingConfirm({
     title: 'Disconnect Gmail?',
-    description: 'This stops email ingestion — it\'s gone for good.',
+    description: 'This stops email ingestion for good.',
     confirmLabel: 'Disconnect Gmail',
     run: () => void disconnectGmail(),
   });
@@ -375,7 +375,7 @@ export function SettingsPage() {
                   ? <CheckCircle2 aria-hidden className="h-5 w-5 text-success" />
                   : <WifiOff aria-hidden className="h-5 w-5 text-muted" />}
               title="Gmail"
-              subtitle={gmailAuthError ? 'Sign-in expired — reconnect to keep reading bank emails' : currentUser?.gmail_connected ? 'Connected' : 'Not connected'}
+              subtitle={gmailAuthError ? 'Sign-in expired. Reconnect to keep reading bank emails' : currentUser?.gmail_connected ? 'Connected' : 'Not connected'}
               trailing={gmailAuthError ? (
                 <span className="flex gap-1">
                   <Button variant="ghost" size="sm" className="text-teal" onClick={() => setActiveConnectionStep('gmail')}>Reconnect</Button>

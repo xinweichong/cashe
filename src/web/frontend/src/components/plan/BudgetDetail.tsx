@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/api/client';
 import { Button } from '@/components/ui/button';
 import { ProgressBar } from '@/components/ui/ProgressBar';
-import { getBudgetTone, formatCurrency } from '@/lib/utils';
+import { getBudgetTone, getInkColor, formatCurrency } from '@/lib/utils';
 import { useBudget } from './planHooks';
 import { ConfirmDestructive, DetailHeader, DetailLoading, StatTiles } from '@/components/ui/detail-panel';
 
@@ -49,7 +49,7 @@ export function BudgetDetail({ budgetId, onClose }: { budgetId: number; onClose:
       <div className="flex-1 overflow-y-auto p-4 space-y-4">
         <ProgressBar percent={b.percent} label={`${b.label} budget used`} tone={toneName === 'warn' ? 'warm' : toneName} className="h-2.5" />
         <StatTiles items={[
-            { label: 'Spent', value: formatCurrency(spent), color },
+            { label: 'Spent', value: formatCurrency(spent), color: getInkColor(color) },
             { label: 'Budget', value: formatCurrency(budgetAmount) },
             { label: b.status === 'over_budget' ? 'Over' : 'Remaining', value: b.status === 'over_budget' ? formatCurrency(spent - budgetAmount) : formatCurrency(remaining) },
             { label: 'Projected', value: formatCurrency(projected) },]} />

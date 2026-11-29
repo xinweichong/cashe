@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
+import { Plane } from 'lucide-react';
 import { api } from '@/api/client';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -51,7 +52,7 @@ export function ActiveTripCard({ showEndButton = false }: { showEndButton?: bool
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-base font-semibold text-foreground">✈️ {activeTrip.name}</span>
+              <span className="inline-flex items-center gap-1.5 text-base font-semibold text-foreground"><Plane className="w-4 h-4 text-muted" aria-hidden />{activeTrip.name}</span>
               <Badge tone="active">Active</Badge>
             </div>
             {activeTrip.destination && (

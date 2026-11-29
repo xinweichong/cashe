@@ -5294,7 +5294,7 @@
     },
     "/api/v2/spending/breakdown": {
       "get": {
-        "description": "Category totals for [start, end] on the same shared-facts rules as\n/api/v2/home's hero (spending_facts.py), not the legacy SQL\naggregates behind /api/v2/overview/* \u2014 see the increment-3 finding in\ndocs/plans/2026-09-16-cashe-design-language-restoration.md.",
+        "description": "Category totals for [start, end] on the same shared-facts rules as\n/api/v2/home's hero (spending_facts.py), so they sum to Home's figure,\nunlike the legacy SQL aggregates behind the removed /api/v2/overview/*.",
         "operationId": "spending_breakdown_api_v2_spending_breakdown_get",
         "parameters": [
           {

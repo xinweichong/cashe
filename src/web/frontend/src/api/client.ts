@@ -210,6 +210,8 @@ export interface SubscriptionSummary {
   total_monthly_sgd: number;
   active_count: number;
   possibly_cancelled_count: number;
+  /** Active subscriptions with no matched charge, counted at their expected amount. */
+  estimated_count: number;
 }
 
 export interface TripSummary {
@@ -272,7 +274,7 @@ export interface SessionInfo {
 }
 
 // Legacy analytics response shapes — these endpoints are slated for
-// migration onto shared spending facts; see docs/plans completion roadmap R04.
+// migration onto shared spending facts.
 export interface TrendPoint {
   date: string;
   amount: number;

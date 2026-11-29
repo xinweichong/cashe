@@ -327,8 +327,6 @@ The `IngestionPipeline` is instantiated per-user inside `UserManager._build_cont
 - After an approved addition, put it in the appropriate shared module, migrate the agreed consumers, and update the design-language registry with usage, states and approval context. Never leave a new page-local copy as a competing standard.
 - In each UI change summary, name reused components, approved additions (if any), and the visual/interaction checks run. Existing duplicated code is migration debt, not precedent for new duplication.
 
-The [production-polish surface audit](docs/plans/2026-09-17-cashe-production-experience-polish.md#mandatory-first-pass-ui-surface-audit-and-consolidation) names the current duplicates and migration targets. Its consolidation work precedes new polish; missing primitives listed there remain approval-gated.
-
 ### Tech Stack
 
 React 19 + TypeScript + Vite. Tailwind CSS v4 (`@theme` block in `index.css` — no config file). Recharts for all charts. Radix UI primitives (Dialog, Select, DropdownMenu, Tabs, Separator, Slot). shadcn/ui component patterns with CVA (class-variance-authority). lucide-react for all icons. TanStack Query for server state. Frontend root: `src/web/frontend/src/`.
@@ -373,7 +371,9 @@ Spectrum + state/feedback/motion/a11y/money rules: see docs/design-language.md �
 
 ### Category Color System
 
-`getCategoryColor(category)` in `src/lib/utils.ts` — always use this function, never hardcode category colors. Runtime overrides (learned via recategorization) are loaded into `_categoryColorOverrides` via `setCategoryColors()`.
+`getCategoryColor(category)` in `src/lib/utils.ts` — always use this function, never hardcode category colors. Runtime overrides (learned via recategorization) are loaded into `_categoryColorOverrides` via `setCategoryColors()`, which also loads each category's `icon` for `getCategoryIcon()`; `CategoryAvatar` shows that icon in every row (initial when none is set).
+
+**Ink Rule:** a category or spectrum colour used as **text** goes through `getInkColor(color)` / `getCategoryTextColor(category)` — a mix with foreground by `--ink-mix` (60% dark, 45% light) that holds ≥4.5:1. Raw colours are for marks only (dots, bars, lines, fills). Recharts colours legend labels with the series colour, so legends need a `formatter` that wraps the label in the ink. `getGoalTone` returns theme tokens (`var(--color-*)`).
 
 **Hex-suffix opacity convention** for category row tinting — must be consistent across all transaction lists:
 - Row background resting: `${categoryColor}0D` (5% opacity)
@@ -394,6 +394,7 @@ All Recharts configuration is centralized in `src/lib/chartTheme.ts`. **Never in
 | `CHART_CURSOR_BAR` | `<Tooltip cursor={CHART_CURSOR_BAR}>` on BarCharts |
 | `CHART_CURSOR_LINE` | `<Tooltip cursor={CHART_CURSOR_LINE}>` on LineCharts |
 | `CHART_LEGEND_STYLE` | `<Legend wrapperStyle={CHART_LEGEND_STYLE}>` |
+| `CHART_Y_DOMAIN`, `CHART_Y_TICKS` | `<YAxis domain={CHART_Y_DOMAIN} tickCount={CHART_Y_TICKS}>` — rounds the tick step so the top lands on an even tick |
 
 ### Card Component System
 
@@ -411,7 +412,7 @@ Three tiers — use the highest applicable tier, not the lower primitives direct
 | `StatCard` | Compact numeric KPI display | Actual props: `label`, `value`, `color`, optional `delta`, `sparklineData`, `hero`, `subtext` |
 | `SpectrumCard` (`ui/SpectrumCard.tsx`) | The one spectrum card per screen | Home, Plan and Explore tab roots only; replaced `HeroCard`/`HighlightCard`/`HeroAmount` (removed 2026-10-01) |
 
-`PageCard` and `ChartCard` accept `title`, `children` and optional `action`. `StatCard` uses its own API above. `className` permits layout placement, not an unapproved new surface style.
+`PageCard` and `ChartCard` accept `title`, `children` and optional `action`; `title` may be omitted on a pushed page whose nav bar already names the content. `StatCard` never truncates a money value: it steps the figure down a size in a narrow tile. `StatCard` uses its own API above. `className` permits layout placement, not an unapproved new surface style.
 
 **Tier 3 — Bespoke (use raw `Card`):**
 - Alert card in Analytics — `border-warning/30` semantics, intentionally not abstracted
@@ -432,7 +433,7 @@ Utility classes defined in `src/web/frontend/src/index.css` under `@layer compon
 
 ### Navigation Pattern
 
-**HIG alignment (Direction B, step 3, 2026-10-01; plan `docs/plans/2026-09-30-hig-alignment.md`).**
+**HIG alignment (Direction B, step 3, 2026-10-01).**
 - **Sidebar (P2, `Sidebar.tsx`):** a frosted panel inset 0.5rem from the window edge (`chrome-frosted rounded-group`). It's an icon rail at `md` and expanded at `lg`. The toggle button or ⌘⌥S overrides that, remembered per device (`cashe-sidebar`). Review (with the "to check" count) and Settings are sidebar items on md+, and `ProfileMenu showDestinations={false}` drops them from the menu there.
 - **Phone tab bar (P1, `BottomTabs.tsx`):** a floating frosted capsule. Home carries the count from `useAttentionCount`. `main` pads by `TAB_BAR_CLEARANCE` (`pb-20 md:pb-0`; `body` already pads the safe area). `main` is `overflow-x-clip`, not `overflow-hidden`, so `NavBar`/`Toolbar` can stick.
 - **Shell background:** `chrome-wash` replaces `shell-wash`. The phone top bar stays (frosted) until each tab root carries its own `NavBar` (steps 4–10).
@@ -451,7 +452,7 @@ Old classic URLs (`/transactions`, `/analytics`, `/merchants`, `/finance`) redir
 
 ### Dashboard Layout Principles
 
-HIG alignment (Direction B, 2026-10-01; plan `docs/plans/2026-09-30-hig-alignment.md`) replaced the viewport-filling grid pages. The `page-grid-*`, `area-*` and `grid-scroll-panel` utilities were removed.
+HIG alignment (Direction B, 2026-10-01) replaced the viewport-filling grid pages. The `page-grid-*`, `area-*` and `grid-scroll-panel` utilities were removed.
 
 1. **Phone tab roots are one screen (phone quick view, approved 2026-10-06).** Below `md`, Home, Plan and Explore render through `PhoneScreen` (`components/layout/PhoneScreen.tsx`): the large-title `NavBar`, a summary (the spectrum card and a `PhoneSummaryLine`), one view at a time, and the view switcher (`Tabs`) in the thumb band above the tab bar. The page never scrolls; a tall view scrolls inside itself with a fade at its foot, and the Larger text size falls back to page scrolling. The chosen view lives in `?view=` (Home) or `?lens=` (Plan, Explore). Charts show without a tap; explanations stay on the md+ layout and pushed pages, and phone-only sentences are hidden with `max-md:hidden`. Activity keeps its scrolling list under a fixed header: the large title, actions, search, filters and the view switch never move, and only the purchases scroll (inside `PHONE_SCREEN_HEIGHT`), so the keyboard never covers search (approved 2026-10-07). Money figures use the colour roles in `lib/moneyTone.ts` (`ListRow amountTone`): tangerine spend, teal money in or left and decreases, coral increases and overspend, honey estimates; per-purchase amounts stay neutral, and category names on phone rows use `getCategoryTextColor`. iPad and desktop are unchanged.
 2. **iPad and desktop use their space (desktop pass, approved 2026-10-07).** Home is a cockpit (`HomeCockpit`): the month card with income, left-after-spending and month-comparison `StatCard`s, then the daily trend and compact category donut, then Needs a look (with the last-capture footnote), Coming up and the latest purchases; two columns at md, twelve at lg. Activity's empty detail pane is `ActivitySummary` (this month from the shared facts: tiles, spending by day, by category, top merchants), which says when the list is narrowed because it always covers the whole month. Plan is two columns from lg: projection and Upcoming (calendar beside compact charge rows whose actions live in the charge detail) on the left, savings tiles, budgets, goals, subscriptions, recurring and trips on the right. Explore puts the health card and four month figures in one row (2×2 below xl) and collapses an empty Worth a look to one row.
@@ -465,7 +466,7 @@ HIG alignment (Direction B, 2026-10-01; plan `docs/plans/2026-09-30-hig-alignmen
 
 ### Common UI Patterns
 
-- **Filter / quick-select chips:** use `ChoiceChip` (`components/ui/choice-chip.tsx`). "All time" is never highlighted as selected.
+- **Filter / quick-select chips:** use `ChoiceChip` (`components/ui/choice-chip.tsx`). "All time" is never highlighted as selected. A `categoryColor` chip is neutral when unselected and tinted with a leading dot when selected; only TransactionDetail's quick category picker passes `tintUnselected` (approved 2026-11-29).
 - **Single-choice form values:** use `SegmentedChoice`. Same-panel view switches use `Tabs`; route selectors use `routeTabClassName`. Do not hand-build segmented button rows.
 - **Source labels:** Use `SOURCE_DISPLAY_LABELS` from `@/lib/sourceLabels` for human-readable source display names (e.g. `'DBS PayLah!'`, used in `TransactionDetail.tsx`). `SOURCE_LABELS` there holds single-character glyphs and must not be used for readable text. Never hardcode source strings in UI text.
 - **Error feedback:** Always `text-sm text-destructive`, inline below the relevant field or immediately below the submit button.
@@ -512,8 +513,8 @@ goals (id, name, target_amount, saved_amount, target_date, status, created_at, u
 goal_contributions (id, goal_id FK, amount, month, contributed_date, source, note, created_at)
 trips (id, name, destination, start_date, end_date, primary_currency, status, created_at, updated_at)
 trip_transactions (trip_id FK, transaction_id FK, added_by, PRIMARY KEY(trip_id, transaction_id))
-subscriptions (id, merchant, normalized_merchant, amount, frequency, category, status, source, first_seen, last_seen, next_expected, notes, created_at, updated_at)
-upcoming_transactions (id, subscription_id FK, expected_date, status, matched_transaction_id FK, created_at, updated_at)
+subscriptions (id, merchant, label, frequency, billing_day, status, notes, created_at, updated_at)   -- no amount column; estimates live on upcoming_transactions
+upcoming_transactions (id, subscription_id FK, expected_date, expected_amount, expected_minor_units, matched_transaction_id FK, status, date_basis, amount_basis, amount_basis_transaction_id, schedule_period_date, created_at)
 sessions (token PK, created_at)   -- legacy; superseded by app.db sessions
 
 -- Admin DB: /data/app.db
@@ -530,7 +531,7 @@ telegram_link_tokens (token PK, username FK, expires_at)
 Run: `pytest tests/ -v`
 
 All tests use in-memory SQLite (`:memory:`) — no files on disk.
-591 tests across all modules.
+1466 backend tests (pytest) and 286 frontend tests (`npx vitest run` in `src/web/frontend`) as of 3.5.0.
 Fixtures in `tests/conftest.py` provide pre-initialized DB connections and sample configs.
 
 Test files: `test_storage.py`, `test_categorizer.py`, `test_parsers.py`, `test_telegram_bot.py`, `test_web_api.py`, `test_web_auth.py`, `test_web_security.py`, `test_webhook.py`, `test_gmail_poller.py`, `test_exchange.py`, `test_recurring.py`, `test_ingestion.py`, `test_analytics.py`, `test_merchants.py`, `test_budgets.py`, `test_goals.py`, `test_trips.py`, `test_health_score.py`, `test_subscriptions.py`, `test_llm_service.py`, `test_user_manager.py`, `test_admin_app.py`, `test_admin_storage.py`, `test_config.py`.
@@ -561,6 +562,14 @@ Test files: `test_storage.py`, `test_categorizer.py`, `test_parsers.py`, `test_t
 - Use conventional commit prefixes: `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`
 - Keep messages concise — describe what and why, not how
 
+## What Gets Committed
+
+The repository holds what stays true about the current system. `develop` merges into `main`, so this applies on every branch.
+
+- **Commit:** code, tests, migrations and scripts; `README.md`, `CHANGELOG.md`, `AGENTS.md`, `DESIGN.md`, `PRODUCT.md`; `docs/design-language.md`, `docs/setup-guide.md` and `docs/operations/` (how the running system works). Update them when behaviour changes.
+- **Keep local (gitignored):** dated working documents (plans, specs, audits, progress logs, proposals, critiques, mockups, review screenshots and generated reports) in `docs/plans/`, `docs/superpowers/`, `docs/ui-craft/` and `docs/reports/`; and agent tooling installs and local config (`.agents/`, `.codex/`, `.impeccable/`, `docs/agents/`, and `.claude/` skills, agents and settings).
+- **Never link to local docs** from code, tests or committed docs. When a plan's reasoning still matters, write it where it applies: the code comment, `AGENTS.md`, `DESIGN.md` or `docs/operations/`. The one exception is "Agent skills" below, which points local skills at their local config.
+
 ## Common Modifications
 
 - **Adding a new bank parser:** Create `src/parsers/<bank>.py` extending `BankParser`, add sender filter to `config.yaml`, add test in `tests/test_parsers.py`
@@ -572,6 +581,15 @@ Test files: `test_storage.py`, `test_categorizer.py`, `test_parsers.py`, `test_t
 - **Adding a new page section:** Use `PageCard` (content/tables/lists) or `ChartCard` (Recharts charts) from `src/components/ui/cards.tsx`. Avoid bare `Card/CardHeader/CardContent` for standard layouts.
 - **Adding a new full-page view:** Start with `NavBar` (large title for a tab root, `back` for a pushed page), put content in `px-4`, compose `ListGroup`/`ListRow`/`PageCard`, and use `ListDetail` when items open a detail. Add the route to `ownNavBar` in `AppShell.tsx` so the phone shell bar steps aside. See "Dashboard Layout Principles".
 - **Deploying to Oracle Cloud:** `git pull` on the OCI instance, then `docker-compose down && docker-compose build --no-cache && docker-compose up -d`. The `data/` volume persists across rebuilds. Cloudflare Tunnel reconnects automatically.
+
+<!-- ui-craft:start -->
+## UI work (ui-craft)
+- Follow DESIGN.md: its tokens, components and direction. Values not in it come from the surrounding code, never from a template.
+- Every UI change keeps the baseline laws: accessibility (WCAG 2.2 AA), visual hierarchy, proximity, similarity, Fitts (targets ≥ 24px, 44px on touch), Jakob (conventions), cognitive load, system status (loading, empty, error states).
+- New screen, flow or feature: plan it with `/ui-craft:ui-plan` before building.
+- Before calling UI work done: `/ui-craft:refine-design quick` on what changed.
+- A slop guard checks changed UI lines when you stop; fix what it reports or add a reasoned entry to DESIGN.md's `ui-craft allow`.
+<!-- ui-craft:end -->
 
 ## Agent skills
 
@@ -605,6 +623,7 @@ System/light/dark preferences are supplied by `ThemeProvider` and selected in Pr
 ### Paused subscription schedules
 
 - Subscription status accepts `active`, `possibly_cancelled`, `paused`, or `cancelled`; invalid status updates fail before any field is written. Pause/resume are Cashe tracking controls, never provider billing actions.
+- `get_subscription_summary` counts an active subscription with no matched charge at its next pending charge's `expected_amount` and reports `estimated_count`; the web header and Telegram `/subscriptions` then show the total as an estimate ("≈", honey).
 - Paused schedules retain history and pending dates but are excluded from Plan/Home predictions, next-charge metadata, active totals, and automatic scheduler processing. Resume retains overdue dates. The scheduler re-reads current status and processes each schedule under the Storage reconciliation lock so stale snapshots cannot overwrite pauses/cancellations.
 
 ### Schedule confirmation provenance

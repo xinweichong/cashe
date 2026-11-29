@@ -1,5 +1,4 @@
-// Isolated fixture data for the Home prototype journey (increment 2 of
-// docs/plans/2026-09-16-cashe-design-language-restoration.md). Not real API
+// Isolated fixture data for the Home prototype journey. Not real API
 // shapes beyond what the shared primitives already consume (Money, plain
 // {date, amount}/{category, total} chart points) — this never touches the
 // backend, by design, so the journey can be reviewed without live data.

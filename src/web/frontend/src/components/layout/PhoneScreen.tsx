@@ -86,11 +86,14 @@ export function PhoneScreen<T extends string>({ navBar, summary, views, view, on
           <TabsContent key={v.value} value={v.value} className={cn('relative mt-0 min-h-0 flex-1', LARGER_VIEW)}><ViewScroller>{v.panel}</ViewScroller></TabsContent>
         ))}
       </div>
-      <div className="shrink-0 px-4 pt-2 pb-1">
-        <TabsList aria-label={label} className="flex w-full">
-          {views.map((v) => <TabsTrigger key={v.value} value={v.value} className="flex-1">{v.label}</TabsTrigger>)}
-        </TabsList>
-      </div>
+      {/* A switcher with one view has nothing to switch. */}
+      {views.length > 1 && (
+        <div className="shrink-0 px-4 pt-2 pb-1">
+          <TabsList aria-label={label} className="flex w-full">
+            {views.map((v) => <TabsTrigger key={v.value} value={v.value} className="flex-1">{v.label}</TabsTrigger>)}
+          </TabsList>
+        </div>
+      )}
     </Tabs>
   );
 }
@@ -99,8 +102,8 @@ export function PhoneScreen<T extends string>({ navBar, summary, views, view, on
  * or count on the right, each a short label rather than a sentence. */
 export function PhoneSummaryLine({ start, end }: { start: ReactNode; end?: ReactNode }) {
   return (
-    <div className="mt-2 flex min-h-6 items-center justify-between gap-3 px-1 text-sm text-muted">
-      <div className="flex min-w-0 items-center gap-1.5">{start}</div>
+    <div className="mt-2 flex min-h-6 flex-wrap items-center justify-between gap-x-3 gap-y-1 px-1 text-sm text-muted">
+      <div className="flex min-w-0 flex-wrap items-center gap-x-1.5">{start}</div>
       {end && <div className="flex shrink-0 items-center gap-1">{end}</div>}
     </div>
   );

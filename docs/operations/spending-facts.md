@@ -27,7 +27,7 @@ Amounts are SGD integer minor units computed with Decimal and half-up rounding *
 
 A period's `complete` status means its selected monetary values are resolved by these rules. It does **not** establish source completeness or mailbox freshness. Source-health information must accompany the eventual Home briefing. Category changes are suppressed when either comparable period is partial.
 
-Storage is unchanged by these endpoints. Audited integer-money conversion, settlement precedence, explicit FX provenance, migration of legacy report consumers, and forecast inputs remain open in the plan. A new opt-in Home screen now consumes these facts (see [the audit](../plans/2026-09-09-cashe-next-level-audit.md) for its current, partial scope) — this doc's endpoints are not the Home UI itself.
+Storage is unchanged by these endpoints. Audited integer-money conversion, settlement precedence, explicit FX provenance, migration of legacy report consumers, and forecast inputs remain open. A new opt-in Home screen now consumes these facts — this doc's endpoints are not the Home UI itself.
 
 ## Spending review
 

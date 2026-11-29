@@ -258,6 +258,19 @@ class TestSubscriptionsCommand:
         assert "/mo" in text
 
     @pytest.mark.asyncio
+    async def test_subscriptions_total_marks_estimates(self, bot_service, in_memory_db):
+        """An unmatched subscription's expected amount makes the total an estimate."""
+        sub_id = bot_service.storage.create_subscription(merchant="Cloud", frequency="monthly")
+        bot_service.storage.create_upcoming_transaction(sub_id, "2026-06-09", 3.98)
+        update = MagicMock()
+        update.message.reply_text = AsyncMock()
+
+        await bot_service._subscriptions(update, MagicMock())
+
+        text = update.message.reply_text.call_args[0][0]
+        assert "≈ $3.98/mo" in text
+
+    @pytest.mark.asyncio
     async def test_subscriptions_empty_state(self, bot_service):
         """Empty state message shown when no subscriptions exist."""
         update = MagicMock()

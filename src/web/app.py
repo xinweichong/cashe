@@ -687,9 +687,8 @@ def create_dashboard_app(
     @app.get("/api/v2/spending/breakdown", response_model=CategoryBreakdown)
     async def spending_breakdown(start: date, end: date, storage=Depends(_get_storage)):
         """Category totals for [start, end] on the same shared-facts rules as
-        /api/v2/home's hero (spending_facts.py), not the legacy SQL
-        aggregates behind /api/v2/overview/* — see the increment-3 finding in
-        docs/plans/2026-09-16-cashe-design-language-restoration.md."""
+        /api/v2/home's hero (spending_facts.py), so they sum to Home's figure,
+        unlike the legacy SQL aggregates behind the removed /api/v2/overview/*."""
         if end < start:
             raise HTTPException(status_code=422, detail="End must not precede start")
         return await _db(storage.get_category_breakdown, start, end, timezone)

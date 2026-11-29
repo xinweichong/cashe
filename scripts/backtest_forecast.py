@@ -8,7 +8,7 @@ including cases where the new method does worse, per the roadmap's own
 instruction to investigate regressions rather than assert the median model
 must always win.
 
-Run: python3 -m scripts.backtest_forecast > docs/forecast-backtest-2026-09-16.md
+Run: python3 -m scripts.backtest_forecast > docs/reports/forecast-backtest.md
 """
 from datetime import date, datetime, timedelta
 from itertools import count

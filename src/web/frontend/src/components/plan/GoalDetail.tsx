@@ -150,7 +150,7 @@ export function GoalDetail({ goalId, onClose }: { goalId: number; onClose: () =>
                       <div
                         title={`${new Date(month + '-01').toLocaleString('en', { month: 'short' })}: ${formatCurrencyWhole(total)}`}
                         className="w-full rounded-sm"
-                        style={{ height: `${h}px`, background: 'linear-gradient(180deg, var(--color-teal) 0%, var(--color-mint) 100%)' }}
+                        style={{ height: `${h}px`, background: 'var(--color-teal)' }}
                       />
                     </div>
                   );

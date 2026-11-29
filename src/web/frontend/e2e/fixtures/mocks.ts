@@ -108,11 +108,11 @@ export const EXPLORE_HEALTH = {
   score: 91, grade: 'Excellent', has_income_data: true, period: '2026-09', start: '2026-09-01', end: '2026-09-20',
   status: 'complete', unresolved_count: 0, income: sgd(620000), spending: sgd(186420),
   components: {
-    savings_rate: { score: 40, max: 40, value: 0.699, benchmark: 0.2, label: 'Savings Rate', description: 'Income left after all spending' },
-    needs_ratio: { score: 20, max: 20, value: 0.182, benchmark: 0.5, label: 'Needs Ratio', description: 'Essentials: transport, groceries, bills' },
-    wants_ratio: { score: 20, max: 20, value: 0.118, benchmark: 0.3, label: 'Wants Ratio', description: 'Extras: dining, entertainment, shopping' },
-    budget_adherence: { score: 5, max: 10, value: 0.5, label: 'Budget Adherence', description: 'Budgets within their limit this period' },
-    anomaly_frequency: { score: 6, max: 10, value: 2, label: 'Unusual Purchases', description: 'Over twice your usual at that merchant' },
+    savings_rate: { score: 40, max: 40, value: 0.699, benchmark: 0.2, label: 'Savings rate', description: 'Income left after all spending' },
+    needs_ratio: { score: 20, max: 20, value: 0.182, benchmark: 0.5, label: 'Needs ratio', description: 'Essentials: transport, groceries, bills' },
+    wants_ratio: { score: 20, max: 20, value: 0.118, benchmark: 0.3, label: 'Wants ratio', description: 'Extras: dining, entertainment, shopping' },
+    budget_adherence: { score: 5, max: 10, value: 0.5, label: 'Budget adherence', description: 'Budgets within their limit this period' },
+    anomaly_frequency: { score: 6, max: 10, value: 2, label: 'Unusual purchases', description: 'Over twice your usual at that merchant' },
   },
 };
 export function exploreMonthly(months: number) {

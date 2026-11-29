@@ -163,6 +163,19 @@ export function HomePage() {
 // needs a look, what is coming up and the latest purchases. Two columns on
 // iPad, twelve on desktop.
 
+/** The daily trend's empty text, with the next step when Gmail isn't reading. */
+function NoPurchasesYet({ data }: { data: HomeBriefing }) {
+  const { freshness } = data;
+  return (
+    <span>
+      No purchases yet this month.
+      {(freshness.gmail_needs_reconnection || !freshness.gmail_connected) && <>
+        {' '}<Link to="/settings" className="text-teal">{freshness.gmail_needs_reconnection ? 'Reconnect Gmail' : 'Connect Gmail'}</Link>
+      </>}
+    </span>
+  );
+}
+
 function HomeCockpit({ data, needsALook, withReturn }: { data: HomeBriefing; needsALook: ReactNode; withReturn: (href: string) => string }) {
   const navigate = useNavigate();
   const [day, setDay] = useState<string | null>(null);
@@ -183,41 +196,44 @@ function HomeCockpit({ data, needsALook, withReturn }: { data: HomeBriefing; nee
   const totals = breakdown.data ? Object.entries(breakdown.data.by_category).map(([category, amount]) => ({ category, total: amount.minor_units / 100 })) : [];
   return (
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-12 lg:items-stretch">
-      <div className="md:col-span-2 lg:col-span-5">
-        <SpectrumCard
-          className="h-full"
-          label={monthName(period.start)}
-          meta={spending_target ? `Budget ${formatMoney(spending_target.target)}` : 'So far'}
-          value={<AnimatedMoney value={period.spending} />}
-          caption={spending_target
-            ? overTarget ? `${formatMoneyAbs(spending_target.remaining)} over budget` : `${formatMoney(spending_target.remaining)} left`
-            : <Link to="/plan" className="underline underline-offset-2">Set a monthly budget</Link>}
-          progress={spending_target && spending_target.target.minor_units > 0 ? period.spending.minor_units / spending_target.target.minor_units : undefined}
-          progressLabel="Budget used"
-          status={period.status === 'partial' ? 'partial' : 'complete'}
-        />
+      {/* The KPI row gets its own columns at lg, so money figures have room. */}
+      <div className="contents lg:col-span-12 lg:grid lg:grid-cols-[1.6fr_repeat(3,1fr)] lg:gap-4">
+        <div className="md:col-span-2 lg:col-span-1">
+          <SpectrumCard
+            className="h-full"
+            label={monthName(period.start)}
+            meta={spending_target ? `Budget ${formatMoney(spending_target.target)}` : 'So far'}
+            value={<AnimatedMoney value={period.spending} />}
+            caption={spending_target
+              ? overTarget ? `${formatMoneyAbs(spending_target.remaining)} over budget` : `${formatMoney(spending_target.remaining)} left`
+              : <Link to="/plan" className="underline underline-offset-2">Set a monthly budget</Link>}
+            progress={spending_target && spending_target.target.minor_units > 0 ? period.spending.minor_units / spending_target.target.minor_units : undefined}
+            progressLabel="Budget used"
+            status={period.status === 'partial' ? 'partial' : 'complete'}
+          />
+        </div>
+        <StatCard label="Income" href={withReturn(evidenceLink(period, undefined, 'income'))}
+          value={period.income ? formatMoney(period.income) : 'None yet'} color={period.income ? 'teal' : 'default'} />
+        <StatCard label={negative ? 'Spent more than earned' : 'Left after spending'}
+          value={netFlow ? formatMoneyAbs(netFlow) : '—'} color={!netFlow ? 'default' : negative ? 'coral' : 'teal'} />
+        {/* No change means records need review first; a short month means it's too early. */}
+        <StatCard className="md:col-span-2 lg:col-span-1" label={`vs ${monthName(facts.previous.start)}`}
+          value={!facts.change ? 'Unavailable' : comparable && facts.change.minor_units === 0 ? `Same as ${monthName(facts.previous.start)}` : comparable ? <span className="inline-flex items-center gap-1"><SignedChange change={facts.change} /></span> : 'Too early'}
+          color={comparable && facts.change ? (facts.change.minor_units > 0 ? 'coral' : 'teal') : 'default'}
+          subtext={!facts.change ? 'Some records need review first' : comparable ? 'Same days last month' : `Compares from day ${MIN_COMPARE_DAYS}`} />
       </div>
-      <StatCard className="lg:col-span-2" label="Income" href={withReturn(evidenceLink(period, undefined, 'income'))}
-        value={period.income ? formatMoney(period.income) : 'None yet'} color={period.income ? 'teal' : 'default'} />
-      <StatCard className="lg:col-span-2" label={negative ? 'Spent more than earned' : 'Left after spending'}
-        value={netFlow ? formatMoneyAbs(netFlow) : '—'} color={!netFlow ? 'default' : negative ? 'coral' : 'teal'} />
-      {/* No change means records need review first; a short month means it's too early. */}
-      <StatCard className="md:col-span-2 lg:col-span-3" label={`vs ${monthName(facts.previous.start)}`}
-        value={!facts.change ? 'Unavailable' : comparable ? <span className="inline-flex items-center gap-1"><SignedChange change={facts.change} /></span> : 'Too early'}
-        color={comparable && facts.change ? (facts.change.minor_units > 0 ? 'coral' : 'teal') : 'default'}
-        subtext={!facts.change ? 'Some records need review first' : comparable ? 'Same days last month' : `Compares from day ${MIN_COMPARE_DAYS}`} />
 
       <PageCard title="Daily spending" className="md:col-span-2 lg:col-span-8">
         {trend.data
           ? <TrendLine data={datesInRange(period.start, period.end).map((date) => {
               const found = trend.data!.find((d) => d.date === date);
               return { date, amount: found ? found.spending.minor_units / 100 : 0 };
-            })} selectedDate={day} onSelectDate={setDay} chartHeight={180} />
+            })} selectedDate={day} onSelectDate={setDay} chartHeight={180} empty={<NoPurchasesYet data={data} />} />
           : trend.isError
             ? <p className="text-sm text-muted">Couldn’t load the daily trend. <RetryLink onRetry={() => void trend.refetch()} /></p>
             : <Skeleton className="h-[220px] w-full" />}
       </PageCard>
-      <PageCard title="Where it went" className="lg:col-span-4" action={<Link to="/explore?mode=by-category" className="text-sm text-teal">Explore</Link>}>
+      <PageCard title="Where it went" className="lg:col-span-4" action={<Link to="/explore?mode=by-category" className="-my-3 inline-flex min-h-11 items-center text-sm text-teal">Explore</Link>}>
         {breakdown.data
           ? <CategoryDonut data={totals} selected={null} onSelect={(c) => c && navigate(withReturn(evidenceLink(period, c)))} showLegend size="compact" />
           : breakdown.isError
@@ -226,13 +242,13 @@ function HomeCockpit({ data, needsALook, withReturn }: { data: HomeBriefing; nee
       </PageCard>
 
       <div className="lg:col-span-4">{needsALook}</div>
-      <ListGroup className="lg:col-span-4" title="Coming up" action={<Link to="/plan" className="text-teal">Plan</Link>}>
+      <ListGroup className="lg:col-span-4" title="Coming up" action={<Link to="/plan" className="-my-3 inline-flex min-h-11 items-center text-teal">Plan</Link>}>
         {upcoming.length ? upcoming.slice(0, 4).map((item) => (
           <ListRow key={item.id} to="/plan" title={item.label} subtitle={formatShortDate(item.date)}
             {...(item.amount ? { amount: formatMoney(item.amount), amountTone: 'estimate' as const } : { value: 'Amount unknown' })} />
         )) : <ListRow title="Nothing scheduled" subtitle="Subscriptions’ charges appear here" />}
       </ListGroup>
-      <ListGroup className="lg:col-span-4" title="Latest" action={<Link to="/activity" className="text-teal">Activity</Link>}>
+      <ListGroup className="lg:col-span-4" title="Latest" action={<Link to="/activity" className="-my-3 inline-flex min-h-11 items-center text-teal">Activity</Link>}>
         {recent.length ? recent.slice(0, 4).map((item) => (
           <ListRow key={item.id} to={`/activity/${item.id}`} leading={<CategoryAvatar category={item.category} className="rounded-full" />}
             title={item.merchant || 'Unnamed'}
@@ -310,8 +326,10 @@ function HomeSummary({ data, isError, onRetry }: { data: HomeBriefing; isError: 
       ? <Link to="/settings" className="inline-flex min-h-11 items-center gap-1.5 text-teal"><StatusDot tone="warm" />{freshness.gmail_needs_reconnection ? 'Reconnect Gmail' : 'Connect Gmail'}</Link>
       : <><StatusDot tone="calm" />All caught up</>;
   const change = isError
-    ? <span role="alert" className="text-warning">Couldn’t refresh · <RetryLink onRetry={onRetry} /></span>
-    : comparable && facts.change
+    ? <span role="alert" className="text-warning">Couldn’t refresh. <RetryLink onRetry={onRetry} /></span>
+    : comparable && facts.change?.minor_units === 0
+      ? <>Same as {shortMonth(facts.previous.start)}</>
+      : comparable && facts.change
       ? <><span className={cn('inline-flex items-center gap-0.5 font-mono font-medium', MONEY_TONE_CLASS[changeTone(facts.change.minor_units)])}><SignedChange change={facts.change} /></span>vs {shortMonth(facts.previous.start)}</>
       : <>As of {formatShortDate(facts.as_of)}</>;
   return (
@@ -400,7 +418,7 @@ function HomeTrend({ data, trend, day, onDay, withReturn }: {
       <ListGroup className="min-h-0 flex-1 [&>div]:h-full">
         <div className="flex h-full flex-col p-3">
           {trend.data
-            ? <TrendLine data={points} selectedDate={selected} onSelectDate={onDay} chartHeight={150} fill />
+            ? <TrendLine data={points} selectedDate={selected} onSelectDate={onDay} chartHeight={150} fill empty={<NoPurchasesYet data={data} />} />
             : trend.isError
               ? <p className="text-sm text-muted">Couldn’t load the daily trend. <RetryLink onRetry={() => void trend.refetch()} /></p>
               : <Skeleton className="h-full min-h-[150px] w-full" />}
