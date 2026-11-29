@@ -1,0 +1,33 @@
+/* The landing page's spectrum wash (2026-11-29): faint teal, tangerine and
+   coral glows on a fixed layer behind the page, in both themes. A fixed layer
+   rather than a fixed background, which iOS Safari ignores and which repaints
+   on every scroll. Landing only; it sets no precedent for app UI. */
+.landing-wash {
+  --wash-teal: 10%;
+  --wash-tangerine: 11%;
+  --wash-coral: 8%;
+  background-image:
+    radial-gradient(60rem 40rem at 85% 8%, color-mix(in srgb, #FB923C var(--wash-tangerine), transparent), transparent 70%),
+    radial-gradient(50rem 40rem at 10% 30%, color-mix(in srgb, #00D4AA var(--wash-teal), transparent), transparent 70%),
+    radial-gradient(60rem 50rem at 50% 110%, color-mix(in srgb, #FF6B6B var(--wash-coral), transparent), transparent 70%);
+}
+
+/* Light: a slightly dimmer ground and stronger glows, so the page is not a
+   blank white sheet, and a darker teal that holds 4.5:1 on it. */
+:root[data-theme="light"] .landing-root {
+  --color-background: #EFECF3;
+  --color-card: #FAF9FC;
+  --color-teal: #006E59;
+  --color-ring: #006E59;
+}
+:root[data-theme="light"] .landing-wash {
+  --wash-teal: 11%;
+  --wash-tangerine: 13%;
+}
+/* The drawn phone shows the app as it is, so it keeps the app's light tokens. */
+:root[data-theme="light"] .landing-root .ph-frame {
+  --color-background: #F6F5F8;
+  --color-card: #FFFFFF;
+  --color-teal: #007A63;
+  --color-ring: #007A63;
+}
