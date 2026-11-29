@@ -302,4 +302,5 @@ Radii are tied to roles and stay in px (they do not scale with text): fields 10p
 - 2026-11-28: the switch keeps its teal-to-tangerine on state, an exception to teal as the only interactive accent.
 - 2026-11-29: the "·" separator stays in row metadata and short label lists ("2:12 pm · Food"), where it reads natively on iOS. Sentences use a comma or a full stop. This narrows the 2026-11-28 decision.
 - 2026-11-29: row avatars (Activity, Home, Evidence, Merchants) show the category's chosen icon, as the transaction detail does, and fall back to the initial when none is set.
+- 2026-11-29: the landing page carries a faint spectrum wash in both themes, and its light mode uses a dimmer ground, off-white cards and a darker teal (#006E59), so light is no longer a blank white mirror of dark. Landing only; the app's tokens are unchanged.
 - 2026-11-29: an unselected category chip is neutral; selected, it takes the tint and a leading dot. Only TransactionDetail's quick category picker keeps its tints unselected (`tintUnselected`).

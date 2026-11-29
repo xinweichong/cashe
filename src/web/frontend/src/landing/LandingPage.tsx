@@ -9,6 +9,7 @@ import { Private } from './sections/Private';
 import { Setup } from './sections/Setup';
 import { Tour } from './sections/Tour';
 import { TourLink } from './sections/TourLink';
+import './landing.css';
 
 // Public landing page: what signed-out visitors see at `/` (approved
 // 2026-10-06 as a separate marketing surface; nothing in src/landing may be
@@ -17,7 +18,8 @@ import { TourLink } from './sections/TourLink';
 // were approved 2026-10-15.
 export function LandingPage() {
   return (
-    <div className="min-h-dvh bg-background text-foreground">
+    <div className="landing-root isolate min-h-dvh bg-background text-foreground">
+      <div aria-hidden className="landing-wash pointer-events-none fixed inset-0 -z-10" />
       <a href="#main" className="sr-only z-50 rounded-lg bg-teal px-4 py-3 font-semibold text-on-teal focus:not-sr-only focus:fixed focus:left-3 focus:top-3">
         Skip to content
       </a>

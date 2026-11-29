@@ -238,6 +238,10 @@ export function TopoBackground({
     let rows = 0;
     let field = new Float32Array(0);
     let color: CanvasGradient | string = "";
+    // Light mode strokes darker tokens on a pale ground; they need more
+    // opacity to carry the same presence as the glow in dark mode.
+    const lineStrength = () => (document.documentElement.dataset.theme === "light" ? 1.7 : 1);
+    let strength = lineStrength();
     const hill: Hill = { x: 0, y: 0, targetX: 0, targetY: 0, amount: 0, on: false };
     let time = 0;
     let last = 0;
@@ -300,10 +304,10 @@ export function TopoBackground({
       ctx.clearRect(0, 0, width, height);
       ctx.strokeStyle = color;
       ctx.lineCap = "round";
-      ctx.globalAlpha = 0.3;
+      ctx.globalAlpha = 0.3 * strength;
       ctx.lineWidth = 0.8;
       ctx.stroke(minor);
-      ctx.globalAlpha = 0.55;
+      ctx.globalAlpha = Math.min(1, 0.55 * strength);
       ctx.lineWidth = 1.1;
       ctx.stroke(major);
       ctx.globalAlpha = 1;
@@ -337,6 +341,7 @@ export function TopoBackground({
     const scheme = window.matchMedia("(prefers-color-scheme: dark)");
     const onScheme = () => {
       color = spectrum();
+      strength = lineStrength();
       paint();
     };
     scheme.addEventListener("change", onScheme);
