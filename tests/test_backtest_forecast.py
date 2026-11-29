@@ -1,6 +1,5 @@
-"""Smoke test for scripts/backtest_forecast.py — the actual published numbers
-live in docs/forecast-backtest-2026-09-16.md (re-run the script to regenerate
-them); this just guards the harness itself against silently breaking as
+"""Smoke test for scripts/backtest_forecast.py — the numbers come from
+running the script; this just guards the harness itself against silently breaking as
 forecast.py/analytics.py evolve."""
 from scripts.backtest_forecast import SCENARIOS, render_markdown
 

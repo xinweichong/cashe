@@ -36,7 +36,7 @@ interface StatCardProps {
   delta?: { value: number; label?: string; invert?: boolean };
   sparklineData?: number[];
   hero?: boolean;
-  subtext?: string;
+  subtext?: ReactNode;
   className?: string;
   /** Makes the whole tile a link (CardLink treatment). */
   href?: string;
@@ -60,10 +60,11 @@ export function StatCard({
     ? GLOW_CLASS[color as keyof typeof GLOW_CLASS]
     : undefined;
 
+  // A figure is never truncated: it steps down a size in a narrow tile instead.
   const fontSizeClass =
     typeof value === 'string' && value.length >= 10 ? 'text-lg' :
-    typeof value === 'string' && value.length >= 8  ? 'text-xl' :
-    'text-2xl';
+    typeof value === 'string' && value.length >= 8  ? 'text-xl @max-[9rem]:text-lg' :
+    'text-2xl @max-[11rem]:text-xl';
 
   const card = (
       <Card className={cn(glowClass, 'h-full rounded-lg shadow-none')}>
@@ -75,10 +76,10 @@ export function StatCard({
         </CardHeader>
         <CardContent>
           <div className="flex items-end justify-between gap-2">
-            <div className="min-w-0">
+            <div className="@container min-w-0 flex-1">
               <div
                 data-testid="stat-value"
-                className={cn(fontSizeClass, 'font-bold truncate', COLOR_CLASS[color])}
+                className={cn(fontSizeClass, 'font-bold', COLOR_CLASS[color])}
               >
                 {value}
               </div>
@@ -95,7 +96,7 @@ export function StatCard({
                 <p className="text-xs text-muted mt-1">{subtext}</p>
               )}
             </div>
-            {sparklineData && (
+            {sparklineData?.some((v) => v !== 0) && (
               <Sparkline
                 data={sparklineData}
                 color={SPARKLINE_COLOR[color]}

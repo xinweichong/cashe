@@ -7,10 +7,12 @@ import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { SelectableRow } from '@/components/ui/selectable-row';
 import { ActiveTripCard } from '@/components/trips/ActiveTripCard';
+import { formatRange } from '@/components/explore/format';
+import { formatShortDate } from '@/lib/utils';
 import { useTrips } from './planHooks';
 
 function TripSummaryRow({ trip, onSelect }: { trip: Trip; onSelect: () => void }) {
-  const dateLabel = trip.end_date ? `${trip.start_date} → ${trip.end_date}` : trip.start_date;
+  const dateLabel = trip.end_date ? formatRange(trip.start_date, trip.end_date) : formatShortDate(trip.start_date);
   return (
     <SelectableRow onClick={onSelect} className="py-3">
       <div className="flex-1 min-w-0">

@@ -247,8 +247,7 @@ body {
        without it, an `infinite` animation (glow pulse, skeleton shimmer)
        just loops faster under this override instead of stopping, which
        reads as rapid flicker rather than the "immediate final state" the
-       motion contract requires (docs/plans/2026-09-16-cashe-design-
-       language-restoration.md's Reduced motion row). */
+       motion contract requires. */
     *, *::before, *::after {
       animation-duration: var(--dur-fast) !important;
       animation-iteration-count: 1 !important;
@@ -261,9 +260,10 @@ body {
 }
 
 
-:root { color-scheme: dark; }
+:root { color-scheme: dark; --ink-mix: 60%; }
 :root[data-theme="light"] {
   color-scheme: light;
+  --ink-mix: 45%;
   --color-background: #F6F5F8;
   --color-card: #FFFFFF;
   --color-card-elev: #FFFFFF;

@@ -271,7 +271,7 @@ test('the dashboard opens with the month pulse, worth-a-look signals and financi
   vi.mocked(briefingApi.healthScore).mockResolvedValue({
     score: 64, grade: 'Good', has_income_data: true, period: '2026-09', start: '2026-09-01', end: '2026-09-10',
     status: 'partial', unresolved_count: 2, income: { minor_units: 300000, currency: 'SGD' }, spending: { minor_units: 1250, currency: 'SGD' },
-    components: { savings_rate: { score: 40, max: 40, value: 0.99, benchmark: 0.2, label: 'Savings Rate', description: 'Share of income left after all spending' } },
+    components: { savings_rate: { score: 40, max: 40, value: 0.99, benchmark: 0.2, label: 'Savings rate', description: 'Share of income left after all spending' } },
   });
   show();
   expect(await screen.findByText('Spent this month')).toBeTruthy();
@@ -288,7 +288,7 @@ test('the dashboard opens with the month pulse, worth-a-look signals and financi
   // Health shows only the score; the card opens the full breakdown.
   const health = await screen.findByRole('link', { name: /Financial health 64 out of 100, Good/ });
   expect(health.getAttribute('href')).toBe('/explore/health');
-  expect(screen.queryByText('Savings Rate')).toBeNull();
+  expect(screen.queryByText('Savings rate')).toBeNull();
   expect(briefingApi.healthScore).toHaveBeenCalledWith(1);
   // Headline tiles open their evidence.
   const spent = screen.getByText('Spent this month').closest('a')!;

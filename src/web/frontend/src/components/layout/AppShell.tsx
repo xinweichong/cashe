@@ -48,7 +48,7 @@ export function AppShell() {
                 <Suspense
                   fallback={
                     <div className="h-full flex items-center justify-center py-24">
-                      <span className="text-xs text-muted font-mono uppercase tracking-[0.22em]">
+                      <span className="text-xs text-muted">
                         Catching up…
                       </span>
                     </div>

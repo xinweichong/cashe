@@ -2808,8 +2808,8 @@ class Storage:
         """Each subscription's earliest pending upcoming charge. Not locked —
         only called from within locked methods."""
         rows = self._conn.execute(
-            """SELECT id, subscription_id, expected_date FROM (
-                   SELECT id, subscription_id, expected_date,
+            """SELECT id, subscription_id, expected_date, expected_amount FROM (
+                   SELECT id, subscription_id, expected_date, expected_amount,
                           ROW_NUMBER() OVER (PARTITION BY subscription_id ORDER BY expected_date, id) AS rn
                    FROM upcoming_transactions WHERE status = 'pending')
                WHERE rn = 1"""
@@ -2888,18 +2888,26 @@ class Storage:
 
     @_locked
     def get_subscription_summary(self) -> dict:
-        """Return {total_monthly_sgd, active_count, possibly_cancelled_count}."""
+        """Return {total_monthly_sgd, active_count, possibly_cancelled_count,
+        estimated_count}. A subscription with no matched charge counts its
+        next pending charge's expected amount, and is counted as estimated."""
         rows = self._conn.execute(
             "SELECT id, frequency, status FROM subscriptions WHERE status NOT IN ('cancelled')"
         ).fetchall()
         last_amounts = self._subscription_last_amounts()
+        next_pending = self._next_pending_upcoming()
         monthly_total = 0.0
         active = 0
         possibly_cancelled = 0
+        estimated = 0
         for row in rows:
             last_amount = last_amounts.get(row["id"])
             if row["status"] == "active":
                 active += 1
+                if last_amount is None:
+                    last_amount = (next_pending.get(row["id"]) or {}).get("expected_amount")
+                    if last_amount is not None:
+                        estimated += 1
                 monthly_total += _to_monthly(last_amount or 0.0, row["frequency"])
             elif row["status"] == "possibly_cancelled":
                 possibly_cancelled += 1
@@ -2907,6 +2915,7 @@ class Storage:
             "total_monthly_sgd": round(monthly_total, 2),
             "active_count": active,
             "possibly_cancelled_count": possibly_cancelled,
+            "estimated_count": estimated,
         }
 
     @_locked

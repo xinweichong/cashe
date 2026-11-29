@@ -78,7 +78,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [3.1.0] - 2026-10-01
 
-A visual and interaction redesign of the web dashboard, following Apple's Human Interface Guidelines for structure and behaviour in cashe's own look ("Direction B"). No data, API or Telegram changes. Plan: `docs/plans/2026-09-30-hig-alignment.md`.
+A visual and interaction redesign of the web dashboard, following Apple's Human Interface Guidelines for structure and behaviour in cashe's own look ("Direction B"). No data, API or Telegram changes.
 
 ### Added
 
@@ -140,7 +140,7 @@ This is a breaking/major release: the classic Overview/Analytics pages are archi
 - **Telegram voice pass** — command/notification copy rewritten against the cashe voice guide (docs/design-language.md §8); decorative emoji formally adopted as a documented Telegram-only exception, since the bot has no colour or iconography to lean on otherwise
 - **Typed v2 API + generated TypeScript contracts** — transactions, budgets, goals, trips, merchants, analytics, and subscription endpoints migrated to a typed `/api/v2/*` surface with contracts generated from the OpenAPI schema and gated on drift in CI
 - **Production operational hardening** — `job_runs` health tracking, `GET /admin/api/health`, a systemd backup timer with a live encrypted-snapshot restore-and-audit drill against production (which found and fixed two real bugs — orphaned `goal_contributions` rows and a `delete_transaction` foreign-key gap — then enabled `PRAGMA foreign_keys = ON`), and a healthchecks.io dead-man's-switch heartbeat
-- **UI component consolidation** — a full audit (docs/plans/2026-09-17-cashe-production-experience-polish.md, "U01–U20") found and resolved duplicate button/card/field/switch implementations between the old and new dashboards; several new shared owners (`Switch`, category/colour pickers, `SegmentedChoice`, `ChoiceChip`, `StatusDot`, `ProgressBar`) approved and registered in the design-language component registry
+- **UI component consolidation** — a full audit ("U01–U20") found and resolved duplicate button/card/field/switch implementations between the old and new dashboards; several new shared owners (`Switch`, category/colour pickers, `SegmentedChoice`, `ChoiceChip`, `StatusDot`, `ProgressBar`) approved and registered in the design-language component registry
 - **Phone/mobile layout pass** — one-screen phone layouts for Activity, Plan, and Explore with a slide-in drill system, scaling text, and safe-area-correct status bar/home-indicator handling
 
 ### Changed

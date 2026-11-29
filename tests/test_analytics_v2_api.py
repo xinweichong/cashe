@@ -58,7 +58,7 @@ class TestHealthScoreV2:
         assert data["grade"] is not None
         savings = data["components"]["savings_rate"]
         assert savings["max"] == 40
-        assert savings["label"] == "Savings Rate"
+        assert savings["label"] == "Savings rate"
 
     @pytest.mark.asyncio
     async def test_health_score_v2_rejects_invalid_months(self, client):

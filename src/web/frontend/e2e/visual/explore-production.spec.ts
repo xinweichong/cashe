@@ -60,7 +60,6 @@ test('merged Explore dashboard: pulse band, signals and health above the pattern
       expect(overflow).toBeLessThanOrEqual(0);
       await page.waitForTimeout(600);
       await page.screenshot({ path: `e2e/screenshots/explore-${viewport.name}-${theme}.png`, fullPage: true });
-      if (theme === 'dark' && viewport.name === 'desktop') await page.screenshot({ path: '../../../.impeccable/review/explore-desktop.png', fullPage: true });
     }
   }
 });
@@ -77,7 +76,7 @@ test('Worth a look and Financial health open their full views, with a way back',
   await page.locator('header').getByRole('link', { name: 'Explore', exact: true }).click();
   await page.getByRole('link', { name: /Financial health 91 out of 100/ }).click();
   await expect(page).toHaveURL(/\/explore\/health$/);
-  await expect(page.getByText('Savings Rate')).toBeVisible();
+  await expect(page.getByText('Savings rate')).toBeVisible();
   await page.screenshot({ path: 'e2e/screenshots/explore-health-desktop.png', fullPage: true });
 });
 

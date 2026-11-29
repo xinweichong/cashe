@@ -29,7 +29,7 @@ export function LandingPage() {
           <nav aria-label="Main" className="flex items-center gap-2 sm:gap-6">
             <TourLink className="hidden min-h-11 items-center text-sm text-muted hover:text-foreground sm:inline-flex">How it works</TourLink>
             <Link to="/privacy" className="hidden min-h-11 items-center text-sm text-muted hover:text-foreground sm:inline-flex">Privacy</Link>
-            <Button asChild size="sm"><Link to="/login">Sign In</Link></Button>
+            <Button asChild size="sm" variant="ghost" className="text-teal"><Link to="/login">Sign In</Link></Button>
           </nav>
         </div>
       </header>

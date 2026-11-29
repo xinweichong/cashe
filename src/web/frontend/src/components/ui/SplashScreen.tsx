@@ -7,7 +7,7 @@ export function SplashScreen() {
       style={{ background: B1_WASH }}
     >
       <CasheWordmark size={42} />
-      <span className="text-xs text-muted font-mono uppercase tracking-[0.22em]">
+      <span className="text-xs text-muted">
         Catching up…
       </span>
     </div>

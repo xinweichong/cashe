@@ -11,6 +11,7 @@ import { LoadFailed } from '@/components/ui/LoadFailed';
 import { invalidateSpendingQueries } from '@/hooks/useTransactions';
 import { frequencyLabel } from '@/lib/subscriptionFrequency';
 import { ListGroup, ListRow } from '@/components/ui/list';
+import { Switch } from '@/components/ui/switch';
 import { CheckCircle2 } from 'lucide-react';
 import { formatDate } from '@/lib/utils';
 
@@ -89,8 +90,8 @@ export function ReviewPage() {
         {!query.data.followups.length && <p className="text-muted">No pending follow-ups on this page.</p>}
       </PageCard>}
       {(page > 0 || query.data.capture.length >= 50 || query.data.followups.length >= 50) && <div className="flex justify-between items-center"><Button variant="ghost" className="min-h-11 text-teal" disabled={!page} onClick={() => setPage(page - 1)}>Previous</Button><span className="text-sm text-muted">Page {page + 1}</span><Button variant="ghost" className="min-h-11 text-teal" disabled={query.data.capture.length < 50 && query.data.followups.length < 50} onClick={() => setPage(page + 1)}>Next</Button></div>}
-      <label className="flex min-h-11 items-center gap-2 px-1 text-sm text-muted"><input type="checkbox" checked={includeHandled} onChange={event => { setIncludeHandled(event.target.checked); setPage(0); }} />Show handled Telegram entries</label>
-      <p className="px-1 text-sm text-muted">Up to 50 items per group per page. <Link className="inline-flex min-h-11 items-center text-teal" to="/settings">Manage connections</Link></p>
+      <ListGroup><ListRow title="Show handled Telegram entries" trailing={<Switch checked={includeHandled} onCheckedChange={(next) => { setIncludeHandled(next); setPage(0); }} aria-label="Show handled Telegram entries" />} /></ListGroup>
+      <p className="px-1 text-sm text-muted">{(query.data.capture.length >= 50 || query.data.followups.length >= 50) && 'Up to 50 items per group per page. '}<Link className="inline-flex min-h-11 items-center text-teal" to="/settings">Manage connections</Link></p>
     </>}
     </div>
   </div>;
@@ -155,7 +156,7 @@ function DuplicateReviewList() {
   });
   if (query.data && !seenDuplicates) return null;
   return <PageCard title="Possible duplicates">
-    <About>Two records from different sources that look like the same purchase. Keep whichever one you want as the record — its evidence, trip, and any billing match carry over. Keep separate if they're actually different.</About>
+    <About>Two records from different sources that look like the same purchase. Keep whichever one you want as the record. Its evidence, trip, and any billing match carry over. Keep separate if they're actually different.</About>
     {merge.isSuccess && !undo.isSuccess && <p role="status" className="py-2">Merged. <Button type="button" variant="link" size="sm" className="h-auto min-h-11 p-0 align-baseline" disabled={undo.isPending} onClick={() => undo.mutate(merge.data.merge_id)}>Undo</Button></p>}
     {undo.isSuccess && <p role="status" className="py-2">Merge undone.</p>}
     {(dismiss.isError || merge.isError || undo.isError) && <p role="alert" className="text-destructive">Couldn’t update this pair. Please try again.</p>}

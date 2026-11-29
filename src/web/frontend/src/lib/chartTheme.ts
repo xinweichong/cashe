@@ -20,8 +20,24 @@ export const CHART_AXIS_PROPS = {
 // headroom, so a line/bar chart's highest point sits exactly on the plot
 // area's top edge with no breathing room — the stroke can render a pixel or
 // two past the boundary, and visually the mark reads as if it's hitting the
-// card's ceiling. Every numeric YAxis should spread this in as its `domain`.
-export const CHART_Y_DOMAIN: [number, (max: number) => number] = [0, (max: number) => Math.ceil(max * 1.15) || 1];
+// card's ceiling. Every numeric YAxis should spread this in as its `domain`,
+// with tickCount={CHART_Y_TICKS}. The step between ticks is rounded up to a
+// nice number, so the top lands on an even tick ($0 / $30 / $60 / $90) rather
+// than printing the data maximum just above the next tick.
+export const CHART_Y_TICKS = 4;
+
+/** The smallest of 1, 2, 2.5, 3 or 5 times a power of ten that is at least `value`. */
+export function niceStep(value: number): number {
+  if (!(value > 0)) return 0;
+  const magnitude = 10 ** Math.floor(Math.log10(value));
+  const step = [1, 2, 2.5, 3, 5, 10].find((n) => n * magnitude >= value) ?? 10;
+  return Number((step * magnitude).toPrecision(12));
+}
+
+export const CHART_Y_DOMAIN: [number, (max: number) => number] = [
+  0,
+  (max: number) => Number((niceStep((max * 1.1) / (CHART_Y_TICKS - 1)) * (CHART_Y_TICKS - 1)).toPrecision(12)) || 1,
+];
 
 export const CHART_CURSOR_BAR = { fill: '#1C1C22' };
 export const CHART_CURSOR_LINE = { stroke: '#2A2A3F', strokeWidth: 1 };

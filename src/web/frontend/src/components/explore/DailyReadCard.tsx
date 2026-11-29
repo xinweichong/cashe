@@ -1,5 +1,4 @@
 import { useQuery } from '@tanstack/react-query';
-import { Sparkles } from 'lucide-react';
 import { api } from '@/api/client';
 import { PageCard } from '@/components/ui/cards';
 import { Badge } from '@/components/ui/badge';
@@ -32,9 +31,7 @@ export function DailyReadCard() {
     <PageCard
       title="Today's read"
       action={
-        <Badge tone="saved" className="gap-1">
-          <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />AI
-        </Badge>
+        <span className="text-xs text-muted">AI</span>
       }
     >
       <p className="text-sm leading-relaxed text-foreground max-w-[70ch]">{data.content.narrative}</p>
@@ -47,7 +44,7 @@ export function DailyReadCard() {
       )}
       {data.generated_at && (
         <p className="text-xs text-muted mt-3">
-          Written {formatRelativeTime(data.generated_at)}{data.is_stale ? ' · may be out of date' : ''}. Figures on this page are the source of truth.
+          Written {formatRelativeTime(data.generated_at)}{data.is_stale ? ' and may be out of date' : ''}. Figures on this page are the source of truth.
         </p>
       )}
     </PageCard>

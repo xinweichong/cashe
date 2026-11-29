@@ -267,8 +267,8 @@ export function TransactionDetail({
                 Changes this record only. The category and future merchant rules are separate choices.
                 {(type === 'refund' || type === 'transfer') && (
                   <> {type === 'refund'
-                    ? 'Refund reduces spending in this record’s own period — it won’t change the original purchase.'
-                    : 'Transfer excludes this from spending and income entirely — for moving money between your own accounts, like a card repayment.'}</>
+                    ? 'Refund reduces spending in this record’s own period. It won’t change the original purchase.'
+                    : 'Transfer excludes this from spending and income entirely. Use it for moving money between your own accounts, like a card repayment.'}</>
                 )}
               </p>
             </div>
@@ -365,6 +365,7 @@ function QuickCategoryPicker({ tx, categories }: { tx: Transaction; categories: 
               key={cat.name}
               selected={isActive}
               categoryColor={catColor}
+              tintUnselected
               disabled={updateTx.isPending}
               onClick={() => { if (!isActive) updateTx.mutate({ id: tx.id, data: { category: cat.name } }); }}
             >
@@ -491,7 +492,7 @@ function TransactionSources({ txId }: { txId: number }) {
 
   return (
     <section aria-label="Where it came from" className="pt-3 border-t border-border space-y-2 text-sm">
-      <h3 className="font-medium">Where it came from</h3>
+      <h2 className="font-medium">Where it came from</h2>
       {isPending ? <p role="status" className="text-muted">Loading sources…</p> : isError ? (
         <div>
           <p role="status" className="text-muted">Couldn’t load where this came from.</p>

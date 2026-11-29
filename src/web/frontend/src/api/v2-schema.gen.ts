@@ -473,9 +473,8 @@ export interface paths {
         /**
          * Spending Breakdown
          * @description Category totals for [start, end] on the same shared-facts rules as
-         *     /api/v2/home's hero (spending_facts.py), not the legacy SQL
-         *     aggregates behind /api/v2/overview/* — see the increment-3 finding in
-         *     docs/plans/2026-09-16-cashe-design-language-restoration.md.
+         *     /api/v2/home's hero (spending_facts.py), so they sum to Home's figure,
+         *     unlike the legacy SQL aggregates behind the removed /api/v2/overview/*.
          */
         get: operations["spending_breakdown_api_v2_spending_breakdown_get"];
         put?: never;

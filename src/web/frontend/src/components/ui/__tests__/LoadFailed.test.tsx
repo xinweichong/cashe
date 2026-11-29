@@ -5,7 +5,7 @@ import { LoadFailed } from '../LoadFailed';
 test('shows voice-conformant message and calls onRetry', () => {
   const onRetry = vi.fn();
   render(<LoadFailed onRetry={onRetry} />);
-  expect(screen.getByText("Couldn't load this — try refreshing.")).toBeTruthy();
+  expect(screen.getByText("Couldn't load this. Try refreshing.")).toBeTruthy();
   fireEvent.click(screen.getByText('Retry'));
   expect(onRetry).toHaveBeenCalledTimes(1);
 });

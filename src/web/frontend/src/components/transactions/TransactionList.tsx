@@ -36,6 +36,8 @@ interface TransactionListProps {
   compactRows?: boolean;
   /** Wraps each row, e.g. in swipe actions and a context menu (Activity). */
   renderRow?: (tx: Transaction, row: React.ReactNode) => React.ReactNode;
+  /** Shown when nothing loaded: what happened and the next step. */
+  empty?: React.ReactNode;
 }
 
 function TransactionRowSkeleton() {
@@ -130,6 +132,7 @@ export function TransactionList({
   stickyDayHeaders = false,
   compactRows = false,
   renderRow,
+  empty,
 }: TransactionListProps) {
   const observerRef = useRef<HTMLDivElement>(null);
   const rows = useMemo(() => groupByDay(transactions), [transactions]);
@@ -170,7 +173,7 @@ export function TransactionList({
   if (transactions.length === 0 && !isLoading) {
     return (
       <div className="py-12 text-center text-muted text-sm">
-        Nothing captured this period.
+        {empty ?? 'Nothing captured this period.'}
       </div>
     );
   }

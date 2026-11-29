@@ -5,8 +5,7 @@ Dry-run by default — reports counts without writing. Only rows where
 original_minor_units IS NULL are touched, so re-running only processes rows
 added since the last run; it never re-derives or overwrites an already
 backfilled or since-corrected row (that recomputation-on-correction path is
-separate, later scope — see docs/plans/2026-09-09-cashe-completion-roadmap.md
-R03). amount/currency/exchange_rate are never modified — legacy readers and
+separate, later scope). amount/currency/exchange_rate are never modified — legacy readers and
 user corrections keep working unchanged.
 """
 import argparse

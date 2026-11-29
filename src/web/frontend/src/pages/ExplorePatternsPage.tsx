@@ -23,7 +23,7 @@ import { HealthSpectrum } from '@/components/explore/HealthScoreCard';
 import { ListGroup, ListRow } from '@/components/ui/list';
 import { DetailHeader } from '@/components/ui/detail-panel';
 import { ListDetail } from '@/components/layout/ListDetail';
-import { formatChange, formatRange } from '@/components/explore/format';
+import { formatChange, formatRange, shortMonth } from '@/components/explore/format';
 import { QuestionCard, RankedBar, RecurringCharges } from '@/components/explore/RecurringCharges';
 import { cn, datesInRange, formatShortDate, getCategoryColor } from '@/lib/utils';
 import { changeTone, MONEY_TONE_CLASS } from '@/lib/moneyTone';
@@ -202,8 +202,7 @@ function SpendingOverTime({ compactChips = false }: { compactChips?: boolean }) 
 
   const { data: trend, isError, refetch, isLoading } = useQuery({
     // Shared-facts category_daily_trend (spending_facts.py), not the legacy
-    // getTrendByCategoryV2 SQL — see the increment-3/4 findings in
-    // docs/plans/2026-09-16-cashe-design-language-restoration.md.
+    // getTrendByCategoryV2 SQL.
     queryKey: ['explore-category-trend', monthFacts?.current.start, monthFacts?.current.end, selected.join(',')],
     queryFn: () => api.getCategoryDailyTrendV2(monthFacts!.current.start, monthFacts!.current.end, selected),
     enabled: !!monthFacts && selected.length > 0,
@@ -329,7 +328,8 @@ function WhatDoesANormalWeekLookLike() {
   const busiest = data?.pattern.reduce((top, p) => (p.average.minor_units > top.average.minor_units ? p : top), data.pattern[0]);
   return (
     <QuestionCard title="Your usual week" isError={isError} onRetry={() => void refetch()} isReady={!!data}>
-      {data && <>
+      {data && !data.pattern.some((p) => p.average.minor_units) && <p className="text-sm text-muted">Appears after a full week of purchases.</p>}
+      {data && data.pattern.some((p) => p.average.minor_units) && <>
         {/* Phones show figures, not sentences (phone quick view). */}
         <p className="text-sm text-muted max-md:hidden">Average spend per weekday over the last {data.weeks} complete weeks, {formatRange(data.start, data.end)}.</p>
         {busiest && busiest.average.minor_units > 0 && (
@@ -352,8 +352,7 @@ function MerchantRanking({ facts }: { facts: SpendingFacts | undefined }) {
   const period = facts?.current;
   const { data, isError, refetch } = useQuery({
     // Shared-facts merchant_ranking (spending_facts.py), not the legacy
-    // getMerchantRankingV2 SQL aggregate — see the increment-3 finding in
-    // docs/plans/2026-09-16-cashe-design-language-restoration.md.
+    // getMerchantRankingV2 SQL aggregate.
     queryKey: ['explore-merchants-by-category', category, period?.start, period?.end],
     queryFn: () => api.getMerchantRankingFactsV2(period!.start, period!.end, category || undefined, 10),
     enabled: !!period,
@@ -491,7 +490,8 @@ function ExploreSummaryLine({ facts }: { facts: SpendingFacts | undefined }) {
   return (
     <PhoneSummaryLine
       start={facts && <>Spent <span className={cn('font-mono font-medium', MONEY_TONE_CLASS.spend)}>{formatMoney(facts.current.spending)}</span>
-        {comparable && facts.change && <span className={cn('inline-flex items-center gap-0.5 font-mono font-medium', MONEY_TONE_CLASS[changeTone(facts.change.minor_units)])}><SignedChange change={facts.change} /></span>}</>}
+        {comparable && facts.change?.minor_units === 0 && <span>same as {shortMonth(facts.previous.start)}</span>}
+        {comparable && !!facts.change?.minor_units && <span className={cn('inline-flex items-center gap-0.5 font-mono font-medium', MONEY_TONE_CLASS[changeTone(facts.change.minor_units)])}><SignedChange change={facts.change} /></span>}</>}
       end={<Link to="/explore/signals" className="inline-flex min-h-11 items-center gap-1.5 text-teal"><StatusDot tone="active" />{worth} worth a look</Link>}
     />
   );

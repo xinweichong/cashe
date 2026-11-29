@@ -1,7 +1,6 @@
 // Isolated fixture data for the Explore layout study — a spatial-composition
 // review (main chart + inspection placement across breakpoints), not a full
-// behavioural build-out. See docs/plans/2026-09-16-cashe-design-language-
-// restoration.md §"Prototype milestone".
+// behavioural build-out.
 
 export const OVER_TIME_TREND = [
   { date: '2026-09-01', Food: 48, Transport: 12, Shopping: 0 },

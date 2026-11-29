@@ -2,8 +2,8 @@ import { useMemo } from 'react';
 import {
   LineChart, Line, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer, ReferenceLine,
 } from 'recharts';
-import { formatCurrency, formatShortDate, getCategoryColor } from '@/lib/utils';
-import { formatDateTick, formatDateLabel, useChartTheme, useChartMotion, CHART_Y_DOMAIN } from '@/lib/chartTheme';
+import { formatCurrency, formatShortDate, getCategoryColor, getCategoryTextColor } from '@/lib/utils';
+import { formatDateTick, formatDateLabel, useChartTheme, useChartMotion, CHART_Y_DOMAIN, CHART_Y_TICKS } from '@/lib/chartTheme';
 import { DayStepper, NoTrendData } from './DayStepper';
 
 interface CategoryTrendLineProps {
@@ -55,6 +55,7 @@ export function CategoryTrendLine({ data, selectedDate, onSelectDate }: Category
           <YAxis
             {...CHART_AXIS_PROPS}
             domain={CHART_Y_DOMAIN}
+            tickCount={CHART_Y_TICKS}
             tickFormatter={(v: number) => `$${v}`}
           />
           <Tooltip
@@ -63,7 +64,11 @@ export function CategoryTrendLine({ data, selectedDate, onSelectDate }: Category
             formatter={(value: unknown, name: unknown) => [formatCurrency(Number(value ?? 0)), String(name ?? '')]}
             labelFormatter={formatDateLabel}
           />
-          <Legend wrapperStyle={{ ...CHART_LEGEND_STYLE, paddingTop: '8px' }} />
+          <Legend
+            wrapperStyle={{ ...CHART_LEGEND_STYLE, paddingTop: '8px' }}
+            // Recharts colours the label with the stroke; text takes the ink.
+            formatter={(value: string) => <span style={{ color: getCategoryTextColor(value) }}>{value}</span>}
+          />
           {activeIndex >= 0 && <ReferenceLine x={String(data[activeIndex].date)} stroke={COLOR_MUTED_BAR} strokeDasharray="3 3" />}
           {categories.map((cat) => (
             <Line
@@ -73,7 +78,7 @@ export function CategoryTrendLine({ data, selectedDate, onSelectDate }: Category
               dataKey={cat}
               stroke={getCategoryColor(cat)}
               strokeWidth={2}
-              dot={{ r: 2, fill: getCategoryColor(cat) }}
+              dot={false}
               activeDot={{ r: 4 }}
               connectNulls
             />
@@ -89,7 +94,7 @@ export function CategoryTrendLine({ data, selectedDate, onSelectDate }: Category
           onStep={step}
         >
           {activeIndex >= 0
-            ? <>{formatShortDate(String(data[activeIndex].date))} · <span className="font-semibold text-foreground">{formatCurrency(dayTotal(data[activeIndex]))}</span> charted</>
+            ? <>{formatShortDate(String(data[activeIndex].date))} · <span className="font-mono tabular-nums font-semibold text-foreground">{formatCurrency(dayTotal(data[activeIndex]))}</span> charted</>
             : <span className="text-muted">Select a day to break it down</span>}
         </DayStepper>
       )}
