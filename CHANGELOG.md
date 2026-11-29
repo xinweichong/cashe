@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.5.1] - 2026-11-29
+
+### Changed
+
+- **A warmer landing page** — faint teal, tangerine and coral glows now sit behind the landing page in both light and dark. In light mode the page uses a softer ground, off-white cards and stronger contour lines, so it no longer reads as a blank white sheet. The phone in the tour still shows the app's own colours
+
 ## [3.5.0] - 2026-11-29
 
 ### Added
