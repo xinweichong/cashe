@@ -5,6 +5,31 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.5.0] - 2026-11-29
+
+### Added
+
+- **Estimated subscription totals** — a subscription with no matched charge yet counts at its next expected charge, so the Plan header reads "≈ $133.96/mo" in honey instead of "$0.00/mo"; Telegram's `/subscriptions` shows the same "≈"
+- **Empty states that say what's next** — a new account sees "No purchases yet this month. Connect Gmail" instead of a flat daily chart, and Income vs. spending and Your usual week explain when they will appear. An empty Activity offers Connect Gmail and Add a purchase, or Clear filters when filters hide everything
+- **Category icons in rows** — Activity, Home, Evidence and Merchants rows show each category's chosen icon, as a purchase's details already did
+
+### Changed
+
+- **Readable category colours in light mode** — category and status colours used as text (chart legends, health scores, budget figures, merchant avatars) are mixed toward the text colour and now read at 5:1 or better, up from as low as 1.7:1
+- **Whole money figures** — stat tiles never cut off an amount; a narrow tile steps the figure down a size. Home's top row gives its figures more room on desktop
+- **Category chips** — selected chips take the category colour and a dot, and unselected chips are neutral, so what's charted on Explore is clear at a glance. A purchase's category picker keeps every colour
+- **Charts** — y-axes land on even steps ($0 / $30 / $60 / $90), spending bars are tangerine like every other spend figure, the category trend draws lines without a dot on every day, and the category donut shows the month's total and stacks its legend in narrow cards
+- A month with no change reads "Same as Oct" rather than an increase of $0.00
+- Plan's calendar opens on the month of the next charge when nothing is due this month, and an empty "Scheduled" amount is hidden
+- Quieter details: no shouty uppercase labels, no blur behind dialogs, no emoji or sparkle icons in the interface, sentence-case labels, short dates everywhere ("25 Nov"), and plain words instead of arrows and dashes in sentences
+- Review uses a switch for "Show handled Telegram entries"; the Health and Worth a look pages no longer repeat their title
+
+### Fixed
+
+- Explore's summary line no longer overlaps itself at the Larger text size
+- A phone view switcher with only one view is hidden
+- The transaction detail's "Where it came from" heading level, the command palette's missing focus ring, and section links on Home now have a full-size tap target
+
 ## [3.4.0] - 2026-10-15
 
 ### Added

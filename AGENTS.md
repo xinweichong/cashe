@@ -371,7 +371,9 @@ Spectrum + state/feedback/motion/a11y/money rules: see docs/design-language.md �
 
 ### Category Color System
 
-`getCategoryColor(category)` in `src/lib/utils.ts` — always use this function, never hardcode category colors. Runtime overrides (learned via recategorization) are loaded into `_categoryColorOverrides` via `setCategoryColors()`.
+`getCategoryColor(category)` in `src/lib/utils.ts` — always use this function, never hardcode category colors. Runtime overrides (learned via recategorization) are loaded into `_categoryColorOverrides` via `setCategoryColors()`, which also loads each category's `icon` for `getCategoryIcon()`; `CategoryAvatar` shows that icon in every row (initial when none is set).
+
+**Ink Rule:** a category or spectrum colour used as **text** goes through `getInkColor(color)` / `getCategoryTextColor(category)` — a mix with foreground by `--ink-mix` (60% dark, 45% light) that holds ≥4.5:1. Raw colours are for marks only (dots, bars, lines, fills). Recharts colours legend labels with the series colour, so legends need a `formatter` that wraps the label in the ink. `getGoalTone` returns theme tokens (`var(--color-*)`).
 
 **Hex-suffix opacity convention** for category row tinting — must be consistent across all transaction lists:
 - Row background resting: `${categoryColor}0D` (5% opacity)
@@ -392,6 +394,7 @@ All Recharts configuration is centralized in `src/lib/chartTheme.ts`. **Never in
 | `CHART_CURSOR_BAR` | `<Tooltip cursor={CHART_CURSOR_BAR}>` on BarCharts |
 | `CHART_CURSOR_LINE` | `<Tooltip cursor={CHART_CURSOR_LINE}>` on LineCharts |
 | `CHART_LEGEND_STYLE` | `<Legend wrapperStyle={CHART_LEGEND_STYLE}>` |
+| `CHART_Y_DOMAIN`, `CHART_Y_TICKS` | `<YAxis domain={CHART_Y_DOMAIN} tickCount={CHART_Y_TICKS}>` — rounds the tick step so the top lands on an even tick |
 
 ### Card Component System
 
@@ -409,7 +412,7 @@ Three tiers — use the highest applicable tier, not the lower primitives direct
 | `StatCard` | Compact numeric KPI display | Actual props: `label`, `value`, `color`, optional `delta`, `sparklineData`, `hero`, `subtext` |
 | `SpectrumCard` (`ui/SpectrumCard.tsx`) | The one spectrum card per screen | Home, Plan and Explore tab roots only; replaced `HeroCard`/`HighlightCard`/`HeroAmount` (removed 2026-10-01) |
 
-`PageCard` and `ChartCard` accept `title`, `children` and optional `action`. `StatCard` uses its own API above. `className` permits layout placement, not an unapproved new surface style.
+`PageCard` and `ChartCard` accept `title`, `children` and optional `action`; `title` may be omitted on a pushed page whose nav bar already names the content. `StatCard` never truncates a money value: it steps the figure down a size in a narrow tile. `StatCard` uses its own API above. `className` permits layout placement, not an unapproved new surface style.
 
 **Tier 3 — Bespoke (use raw `Card`):**
 - Alert card in Analytics — `border-warning/30` semantics, intentionally not abstracted
@@ -463,7 +466,7 @@ HIG alignment (Direction B, 2026-10-01) replaced the viewport-filling grid pages
 
 ### Common UI Patterns
 
-- **Filter / quick-select chips:** use `ChoiceChip` (`components/ui/choice-chip.tsx`). "All time" is never highlighted as selected.
+- **Filter / quick-select chips:** use `ChoiceChip` (`components/ui/choice-chip.tsx`). "All time" is never highlighted as selected. A `categoryColor` chip is neutral when unselected and tinted with a leading dot when selected; only TransactionDetail's quick category picker passes `tintUnselected` (approved 2026-11-29).
 - **Single-choice form values:** use `SegmentedChoice`. Same-panel view switches use `Tabs`; route selectors use `routeTabClassName`. Do not hand-build segmented button rows.
 - **Source labels:** Use `SOURCE_DISPLAY_LABELS` from `@/lib/sourceLabels` for human-readable source display names (e.g. `'DBS PayLah!'`, used in `TransactionDetail.tsx`). `SOURCE_LABELS` there holds single-character glyphs and must not be used for readable text. Never hardcode source strings in UI text.
 - **Error feedback:** Always `text-sm text-destructive`, inline below the relevant field or immediately below the submit button.
@@ -510,8 +513,8 @@ goals (id, name, target_amount, saved_amount, target_date, status, created_at, u
 goal_contributions (id, goal_id FK, amount, month, contributed_date, source, note, created_at)
 trips (id, name, destination, start_date, end_date, primary_currency, status, created_at, updated_at)
 trip_transactions (trip_id FK, transaction_id FK, added_by, PRIMARY KEY(trip_id, transaction_id))
-subscriptions (id, merchant, normalized_merchant, amount, frequency, category, status, source, first_seen, last_seen, next_expected, notes, created_at, updated_at)
-upcoming_transactions (id, subscription_id FK, expected_date, status, matched_transaction_id FK, created_at, updated_at)
+subscriptions (id, merchant, label, frequency, billing_day, status, notes, created_at, updated_at)   -- no amount column; estimates live on upcoming_transactions
+upcoming_transactions (id, subscription_id FK, expected_date, expected_amount, expected_minor_units, matched_transaction_id FK, status, date_basis, amount_basis, amount_basis_transaction_id, schedule_period_date, created_at)
 sessions (token PK, created_at)   -- legacy; superseded by app.db sessions
 
 -- Admin DB: /data/app.db
@@ -528,7 +531,7 @@ telegram_link_tokens (token PK, username FK, expires_at)
 Run: `pytest tests/ -v`
 
 All tests use in-memory SQLite (`:memory:`) — no files on disk.
-591 tests across all modules.
+1466 backend tests (pytest) and 286 frontend tests (`npx vitest run` in `src/web/frontend`) as of 3.5.0.
 Fixtures in `tests/conftest.py` provide pre-initialized DB connections and sample configs.
 
 Test files: `test_storage.py`, `test_categorizer.py`, `test_parsers.py`, `test_telegram_bot.py`, `test_web_api.py`, `test_web_auth.py`, `test_web_security.py`, `test_webhook.py`, `test_gmail_poller.py`, `test_exchange.py`, `test_recurring.py`, `test_ingestion.py`, `test_analytics.py`, `test_merchants.py`, `test_budgets.py`, `test_goals.py`, `test_trips.py`, `test_health_score.py`, `test_subscriptions.py`, `test_llm_service.py`, `test_user_manager.py`, `test_admin_app.py`, `test_admin_storage.py`, `test_config.py`.
@@ -620,6 +623,7 @@ System/light/dark preferences are supplied by `ThemeProvider` and selected in Pr
 ### Paused subscription schedules
 
 - Subscription status accepts `active`, `possibly_cancelled`, `paused`, or `cancelled`; invalid status updates fail before any field is written. Pause/resume are Cashe tracking controls, never provider billing actions.
+- `get_subscription_summary` counts an active subscription with no matched charge at its next pending charge's `expected_amount` and reports `estimated_count`; the web header and Telegram `/subscriptions` then show the total as an estimate ("≈", honey).
 - Paused schedules retain history and pending dates but are excluded from Plan/Home predictions, next-charge metadata, active totals, and automatic scheduler processing. Resume retains overdue dates. The scheduler re-reads current status and processes each schedule under the Storage reconciliation lock so stale snapshots cannot overwrite pauses/cancellations.
 
 ### Schedule confirmation provenance

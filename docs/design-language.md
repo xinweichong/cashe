@@ -462,7 +462,7 @@ Current registry (paths relative to `src/web/frontend/src/`):
 | Single-choice form value | `components/ui/segmented-choice.tsx` | Native radios shown as segments on the Tabs track; for form values such as transaction type. |
 | Switch | `components/ui/switch.tsx` | `role="switch"`, 44px hit area, `pending` blocks repeat toggles. The only consumer of `.toggle-on`. |
 | Status dot | `components/ui/StatusDot.tsx` | The §7.4 6px dot in a Badge tone or category colour; meaning lives in the label or adjacent text. |
-| Category identity | `CategoryAvatar` `size="detail"`, optional `glyph` | 40px detail headers; rows keep the 32px default. |
+| Category identity | `CategoryAvatar` `size="detail"`, optional `glyph` | 40px detail headers; rows keep the 32px default. Both show the category's chosen icon (from `setCategoryColors`), falling back to the initial; rows in Activity, Home, Evidence and Merchants use it (2026-11-29). |
 | Selectable row | `components/ui/selectable-row.tsx` | Full-width row that selects (`aria-pressed`) or opens something; disclosures pass `aria-expanded`. No nested controls. |
 | Budget/goal progress | `components/ui/ProgressBar.tsx` | `role="progressbar"`, Badge-tone fill, overage announced. Not for forecast composition or rankings. |
 | Category icon/colour choice | `components/categories/CategoryPickers.tsx` | Radio groups with 44px options; taken colours disabled and explained. |
