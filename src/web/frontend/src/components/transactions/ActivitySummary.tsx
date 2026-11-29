@@ -45,7 +45,7 @@ export function ActivitySummary({ filtered }: { filtered: boolean }) {
         <h2 className="font-display text-xl font-bold tracking-[-0.01em]">{month} so far</h2>
         <p className="text-sm text-muted">
           {period.transaction_count} {period.transaction_count === 1 ? 'purchase' : 'purchases'}
-          {filtered && ` · covers all of ${month}; the list is narrowed`}
+          {filtered && `, covering all of ${month} while the list is narrowed`}
         </p>
       </div>
       <StatTiles columns={3} items={[

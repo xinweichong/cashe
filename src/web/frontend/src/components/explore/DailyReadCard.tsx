@@ -44,7 +44,7 @@ export function DailyReadCard() {
       )}
       {data.generated_at && (
         <p className="text-xs text-muted mt-3">
-          Written {formatRelativeTime(data.generated_at)}{data.is_stale ? ' · may be out of date' : ''}. Figures on this page are the source of truth.
+          Written {formatRelativeTime(data.generated_at)}{data.is_stale ? ' and may be out of date' : ''}. Figures on this page are the source of truth.
         </p>
       )}
     </PageCard>

@@ -300,3 +300,6 @@ Radii are tied to roles and stay in px (they do not scale with text): fields 10p
 - 2026-11-28: Material-Has-A-Reason holds for modals. Dialog and Sheet scrim blur is a finding; RowMenu's context-menu blur is allowed.
 - 2026-11-28: the No-Eyebrow Rule supersedes the "Mono Eyebrow" in `docs/design-language.md` §3. Remaining mono uppercase labels (AppShell, SplashScreen, TripDetail, CommandPalette, onboarding steps) are findings.
 - 2026-11-28: the switch keeps its teal-to-tangerine on state, an exception to teal as the only interactive accent.
+- 2026-11-29: the "·" separator stays in row metadata and short label lists ("2:12 pm · Food"), where it reads natively on iOS. Sentences use a comma or a full stop. This narrows the 2026-11-28 decision.
+- 2026-11-29: row avatars (Activity, Home, Evidence, Merchants) show the category's chosen icon, as the transaction detail does, and fall back to the initial when none is set.
+- 2026-11-29: an unselected category chip is neutral; selected, it takes the tint and a leading dot. Only TransactionDetail's quick category picker keeps its tints unselected (`tintUnselected`).

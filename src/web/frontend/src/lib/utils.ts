@@ -132,14 +132,24 @@ const DEFAULT_CATEGORY_COLORS: Record<string, string> = {
 };
 
 const _categoryColorOverrides: Record<string, string> = {};
+const _categoryIcons: Record<string, string> = {};
 
-export function setCategoryColors(categories: { name: string; color: string | null }[]) {
+export function setCategoryColors(categories: { name: string; color: string | null; icon?: string | null }[]) {
   Object.keys(_categoryColorOverrides).forEach(k => delete _categoryColorOverrides[k]);
+  Object.keys(_categoryIcons).forEach(k => delete _categoryIcons[k]);
   for (const cat of categories) {
     if (cat.color) {
       _categoryColorOverrides[cat.name] = cat.color;
     }
+    if (cat.icon) {
+      _categoryIcons[cat.name] = cat.icon;
+    }
   }
+}
+
+/** A category's chosen icon (the `icon` column), once categories have loaded. */
+export function getCategoryIcon(category: string): string | undefined {
+  return _categoryIcons[category];
 }
 
 export function getCategoryColor(category: string): string {

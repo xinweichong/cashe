@@ -12,14 +12,9 @@ import { MerchantProfile } from '@/components/merchants/MerchantProfile';
 import { Search } from 'lucide-react';
 import { LoadFailed } from '@/components/ui/LoadFailed';
 import { ALL_TAGS } from '@/lib/merchants';
-import { SPECTRUM_PALETTE } from '@/lib/chartTheme';
-import { formatCurrency, formatShortDate, getInkColor } from '@/lib/utils';
+import { CategoryAvatar } from '@/components/ui/CategoryAvatar';
+import { formatCurrency, formatShortDate } from '@/lib/utils';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
-
-function merchantInitialColor(name: string): string {
-  const idx = name.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0) % SPECTRUM_PALETTE.length;
-  return SPECTRUM_PALETTE[idx];
-}
 
 const SORT_OPTIONS = [
   { value: 'total_spent',       label: 'Total spent' },
@@ -106,10 +101,7 @@ export function MerchantsPage() {
                 key={m.merchant}
                 onClick={() => handleRowClick(m)}
                 selected={selectedMerchant === m.merchant}
-                leading={<span aria-hidden className="flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold"
-                  style={{ background: `${merchantInitialColor(m.merchant)}22`, color: getInkColor(merchantInitialColor(m.merchant)) }}>
-                  {m.display_name.charAt(0).toUpperCase()}
-                </span>}
+                leading={<CategoryAvatar category={m.category ?? 'Other'} className="rounded-full" />}
                 title={m.display_name}
                 subtitle={`${m.transaction_count} ${m.transaction_count === 1 ? 'visit' : 'visits'} · ${m.last_seen ? formatShortDate(m.last_seen) : 'not seen yet'}${m.category ? ` · ${m.category}` : ''}`}
                 amount={formatCurrency(m.total.minor_units / 100)}

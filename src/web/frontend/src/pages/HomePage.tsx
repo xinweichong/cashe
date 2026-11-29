@@ -326,7 +326,7 @@ function HomeSummary({ data, isError, onRetry }: { data: HomeBriefing; isError: 
       ? <Link to="/settings" className="inline-flex min-h-11 items-center gap-1.5 text-teal"><StatusDot tone="warm" />{freshness.gmail_needs_reconnection ? 'Reconnect Gmail' : 'Connect Gmail'}</Link>
       : <><StatusDot tone="calm" />All caught up</>;
   const change = isError
-    ? <span role="alert" className="text-warning">Couldn’t refresh · <RetryLink onRetry={onRetry} /></span>
+    ? <span role="alert" className="text-warning">Couldn’t refresh. <RetryLink onRetry={onRetry} /></span>
     : comparable && facts.change?.minor_units === 0
       ? <>Same as {shortMonth(facts.previous.start)}</>
       : comparable && facts.change

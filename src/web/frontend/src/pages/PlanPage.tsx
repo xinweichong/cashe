@@ -147,7 +147,7 @@ function ProjectionMonth() {
         meta="Recorded so far"
         value={<AnimatedMoney value={projected ?? data.recorded_actual} />}
         caption={projected
-          ? `${target ? `${gap} ${over ? 'over' : 'under'} your ${formatMoney(target)} target` : 'No monthly target set'}${data.projected_total_low && data.projected_total_high ? ` · likely ${formatCurrencyWhole(data.projected_total_low.minor_units / 100)}–${formatCurrencyWhole(data.projected_total_high.minor_units / 100)}` : ''}`
+          ? `${target ? `${gap} ${over ? 'over' : 'under'} your ${formatMoney(target)} target` : 'No monthly target set'}${data.projected_total_low && data.projected_total_high ? `, likely ${formatCurrencyWhole(data.projected_total_low.minor_units / 100)}–${formatCurrencyWhole(data.projected_total_high.minor_units / 100)}` : ''}`
           : 'A projection needs about 4 weeks of history'}
         status={projected ? 'estimated' : 'complete'}
       />
